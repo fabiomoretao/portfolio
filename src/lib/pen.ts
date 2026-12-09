@@ -279,7 +279,11 @@ export class Pen {
   }
 
   private resetCache() {
-    this.cache.getContext('2d')!.clearRect(0, 0, this.cache.width, this.cache.height);
+    // limpa em pixels: o contexto do cache fica com a escala do desenho (commit), e um clearRect
+    // escalado só apagava o canto de cima à esquerda; o resto acumulava traços a cada volta da rolagem
+    const c = this.cache.getContext('2d')!;
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.clearRect(0, 0, this.cache.width, this.cache.height);
     for (const s of this.streams) {
       s.done = 0;
       s.doneLen = 0;
