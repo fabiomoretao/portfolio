@@ -54,7 +54,9 @@ body {
 
 ::selection {
   background: var(--accent);
-  color: #121212;
+  color: #fff;
+  /* textos com preenchimento próprio (contorno, degradê) também ficam brancos */
+  -webkit-text-fill-color: #fff;
 }
 
 a {
