@@ -11,7 +11,7 @@ Portfólio de desenvolvedor full-stack montado como um livro antigo. Cada seçã
 - **Hero em 3D:** um busto de mármore (escaneamento real) renderizado em Three.js, com o céu do norte de Dürer ao fundo. Ao rolar, uma luz cor de papel cresce a partir do cursor e abre a primeira página.
 - **Capítulos como um livro:** Sobre mim, Projetos e Contato. Cada um tem uma capa escura com uma gravura e uma janela gótica traçada a compasso, com outra gravura desenhada dentro.
 - **Gravuras desenhadas a bico de pena:** contornos, hachuras e por fim a impressão, tudo sincronizado com a rolagem.
-- **Projetos:** três em destaque na página inicial e todos na página `#/projetos`. Cada projeto traz o problema, como foi resolvido e a stack. As telas abrem numa galeria circular, com uma gravura pintada ao fundo.
+- **Projetos:** três em destaque na página inicial e todos na página `#/projetos`. Cada projeto traz o problema, como foi resolvido e a stack. As telas abrem numa galeria circular, com uma gravura pintada ao fundo, e cada projeto tem um vídeo curto dele funcionando (`public/videos/`), aberto na mesma sala.
 
 ![Abertura do capítulo I: a janela gótica com o Fausto de Rembrandt](docs/capitulo.jpg)
 

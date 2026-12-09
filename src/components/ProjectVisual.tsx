@@ -40,8 +40,9 @@ type Engr = {
   label: string;
 };
 
-function Engraving({ name, ar, crop, credit, label }: Engr) {
+function Engraving({ name, ar, crop, credit, label, id, title }: Engr & { id: string; title: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
+  const plate = useRef<HTMLDivElement>(null);
   usePen(ref, {
     name,
     file: `${name}.f.pen.json`,
@@ -60,11 +61,14 @@ function Engraving({ name, ar, crop, credit, label }: Engr) {
   });
   const car = ((crop[2] - crop[0]) * ar) / (crop[3] - crop[1]);
   return (
-    <div className="engr" role="img" aria-label={label}>
-      <div className="engr__plate" style={{ aspectRatio: car }}>
+    <div className="engr">
+      <div ref={plate} className="engr__plate" style={{ aspectRatio: car }} role="img" aria-label={label}>
         <canvas ref={ref} className="pen engr__pen" />
       </div>
-      <p className="engr__credit">{credit}</p>
+      <div className="engr__row">
+        <p className="engr__credit">{credit}</p>
+        <FilmButton id={id} title={title} anchor={plate} />
+      </div>
     </div>
   );
 }
@@ -92,13 +96,40 @@ type Box = { t: number; r: number; b: number; l: number };
 // gravuras do fundo da galeria: a prancha inteira (sem títulos impressos e rodapés)
 const HALL_BG: Record<string, { ar: number; crop: Crop }> = {
   merian: { ar: 1758 / 1301, crop: [0, 0.25, 1, 1] },
-  amman: { ar: 1224 / 1640, crop: [0.02, 0.02, 0.98, 0.95] }
+  amman: { ar: 1224 / 1640, crop: [0.02, 0.02, 0.98, 0.95] },
+  aquedutos: { ar: 1920 / 1360, crop: [0, 0, 1, 1] },
+  celeste: { ar: 1, crop: [0, 0, 1, 1] }
 };
 
-function Lightbox({ title, shots, bg, from, onClose }: { title: string; shots: Shot[]; bg: string; from: Box | null; onClose: () => void }) {
+// o vídeo de cada projeto funcionando (public/videos), aberto na mesma sala da galeria
+type Film = { src: string; poster: string; cap: string; bg: string };
+const FILMS: Record<string, Film> = {
+  timburi: { src: './videos/timburi.mp4', poster: './videos/timburi.jpg', bg: 'merian', cap: 'O portal pelo visitante: mapa, pontos turísticos, guias, artesanato e eventos' },
+  bancada: { src: './videos/bancada.mp4', poster: './videos/bancada.jpg', bg: 'amman', cap: 'Da entrada à entrega: orçamento, revisão pedida pelo cliente, aprovação e reparo' },
+  mindflow: { src: './videos/mindflow.mp4', poster: './videos/mindflow.jpg', bg: 'aquedutos', cap: 'Cadastro de paciente com a primeira sessão, agenda e financeiro (API simulada)' },
+  encontros: { src: './videos/encontros.mp4', poster: './videos/encontros.jpg', bg: 'celeste', cap: 'Dataset conferido com o gabarito e 1 milhão de registros em 0,3 s' }
+};
+
+const rectOf = (el: Element | null): Box | null => {
+  const r = el?.getBoundingClientRect();
+  return r ? { t: r.top, r: window.innerWidth - r.right, b: window.innerHeight - r.bottom, l: r.left } : null;
+};
+
+function Lightbox({ title, shots, film, bg, from, onClose }: { title: string; shots?: Shot[]; film?: Film; bg: string; from: Box | null; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [state, setState] = useState<'from' | 'in' | 'out'>('from');
   const closing = useRef(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  // o vídeo começa quando a sala termina de abrir e para ao fechar
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (state === 'in') {
+      const t = window.setTimeout(() => v.play().catch(() => {}), 900);
+      return () => window.clearTimeout(t);
+    }
+    if (state === 'out') v.pause();
+  }, [state]);
   // a gravura do fundo é desenhada a giz enquanto a sala se abre, e se apaga ao fechar
   const bgRef = useRef<HTMLCanvasElement>(null);
   const plateBg = HALL_BG[bg] ?? HALL_BG.merian;
@@ -163,7 +194,7 @@ function Lightbox({ title, shots, bg, from, onClose }: { title: string; shots: S
     // gravura se desfaz, e o retângulo pequeno some por último
     window.setTimeout(() => ref.current?.close(), 1500);
   };
-  const items = shots.map((s, i) => ({
+  const items = (shots ?? []).map((s, i) => ({
     image: s.src,
     text: `Fig. ${i + 1}`,
     description: s.cap.charAt(0).toUpperCase() + s.cap.slice(1),
@@ -180,7 +211,7 @@ function Lightbox({ title, shots, bg, from, onClose }: { title: string; shots: S
         e.preventDefault();
         close();
       }}
-      aria-label={`${title}: telas`}
+      aria-label={film ? `${title}: vídeo` : `${title}: telas`}
       style={{ '--t': `${box.t}px`, '--r': `${box.r}px`, '--b': `${box.b}px`, '--l': `${box.l}px` } as CSSProperties}
     >
       {/* ao fundo, a gravura da época desenhada a giz enquanto a sala abre, como o mapa do céu no hero */}
@@ -193,6 +224,13 @@ function Lightbox({ title, shots, bg, from, onClose }: { title: string; shots: S
           Fechar <span aria-hidden="true">✕</span>
         </button>
       </header>
+      {film ? (
+        <figure className="hall__gallery hall__film">
+          {/* sem som: começa sozinho quando a sala termina de abrir e repete */}
+          <video ref={videoRef} src={film.src} poster={film.poster} muted loop playsInline controls preload="auto" />
+          <figcaption>{film.cap}</figcaption>
+        </figure>
+      ) : (
       <div className="hall__gallery">
         <CircularGallery
           items={items}
@@ -209,14 +247,32 @@ function Lightbox({ title, shots, bg, from, onClose }: { title: string; shots: S
           fadeEdges={0.16}
         />
       </div>
-      <p className="hall__hint" aria-hidden="true">
-        Arraste ou role · clique numa tela para abrir
-      </p>
+      )}
+      {!film && (
+        <p className="hall__hint" aria-hidden="true">
+          Arraste ou role · clique numa tela para abrir
+        </p>
+      )}
     </dialog>
   );
 }
 
-function ScreenPlate({ pen, shots, label, title, bg }: Screens) {
+// "Ver em vídeo": abre o vídeo do projeto na sala, crescendo a partir da prancha
+function FilmButton({ id, title, anchor }: { id: string; title: string; anchor: { current: Element | null } }) {
+  const film = FILMS[id];
+  const [from, setFrom] = useState<Box | null | undefined>(undefined);
+  if (!film) return null;
+  return (
+    <>
+      <button type="button" className="engr__more engr__film" onClick={() => setFrom(rectOf(anchor.current))}>
+        Ver em vídeo <span aria-hidden="true">▶</span>
+      </button>
+      {from !== undefined && <Lightbox title={title} film={film} bg={film.bg} from={from} onClose={() => setFrom(undefined)} />}
+    </>
+  );
+}
+
+function ScreenPlate({ pen, shots, label, title, bg, id }: Screens & { id: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const [open, setOpen] = useState<number | null>(null);
   const plate = useRef<HTMLButtonElement>(null);
@@ -240,8 +296,7 @@ function ScreenPlate({ pen, shots, label, title, bg }: Screens) {
     return () => io.disconnect();
   }, [bg]);
   const show = () => {
-    const r = plate.current?.getBoundingClientRect();
-    if (r) setFrom({ t: r.top, r: window.innerWidth - r.right, b: window.innerHeight - r.bottom, l: r.left });
+    setFrom(rectOf(plate.current));
     setOpen(0);
   };
   usePen(ref, {
@@ -266,9 +321,12 @@ function ScreenPlate({ pen, shots, label, title, bg }: Screens) {
       </button>
       <div className="engr__row">
         <p className="engr__credit">Fig. 1: {shots[0].cap}</p>
-        <button type="button" className="engr__more" onClick={show}>
-          Ver as {shots.length} telas <span aria-hidden="true">↗</span>
-        </button>
+        <span className="engr__links">
+          <button type="button" className="engr__more" onClick={show}>
+            Ver as {shots.length} telas <span aria-hidden="true">↗</span>
+          </button>
+          <FilmButton id={id} title={title} anchor={plate} />
+        </span>
       </div>
       {open !== null && <Lightbox title={title} shots={shots} bg={bg} from={from} onClose={() => setOpen(null)} />}
     </div>
@@ -303,6 +361,21 @@ const BANCADA_SCREENS: Screens = {
 };
 
 function Haversine() {
+  const plate = useRef<HTMLDivElement>(null);
+  return (
+    <div className="engr engr--diagram">
+      <div ref={plate}>
+        <HaversineDiagram />
+      </div>
+      <div className="engr__row">
+        <p className="engr__credit">Fig. 1: pontos de um mesmo instante e a janela de latitude</p>
+        <FilmButton id="encontros" title="Detecção de Encontros" anchor={plate} />
+      </div>
+    </div>
+  );
+}
+
+function HaversineDiagram() {
   const id = useInk();
   // pontos fixos (pseudoaleatórios) num mesmo timestamp
   const pts = [
@@ -342,11 +415,11 @@ function Haversine() {
 export default function ProjectVisual({ id }: { id: string }) {
   switch (id) {
     case 'timburi':
-      return <ScreenPlate {...TIMBURI_SCREENS} />;
+      return <ScreenPlate {...TIMBURI_SCREENS} id="timburi" />;
     case 'bancada':
-      return <ScreenPlate {...BANCADA_SCREENS} />;
+      return <ScreenPlate {...BANCADA_SCREENS} id="bancada" />;
     case 'mindflow':
-      return <Engraving {...MINDFLOW} />;
+      return <Engraving {...MINDFLOW} id="mindflow" title="MindFlow" />;
     case 'encontros':
       return <Haversine />;
     default:
