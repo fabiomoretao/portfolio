@@ -702,7 +702,7 @@ function Chapters() {
             <div className="wrap">
               <div className="chapter__intro">
                 <p className="chapter__lead reveal"><span className="chapter__cap">{c.lead.charAt(0)}</span>{c.lead.slice(1)}</p>
-                <Window name={c.plate.name} ar={c.plate.ar} crop={c.plate.frag} />
+                {c.win && <Window name={c.win.name} ar={c.win.ar} crop={c.win.crop} />}
               </div>
               {c.kind === 'about' && <AboutBody />}
               {c.kind === 'projects' && <ProjectsBody c={c} />}
@@ -1279,7 +1279,7 @@ function ProjectsPage() {
       <main className="pp">
         <header className="pp-head">
           <div className="pp-head__art">
-            <Plate name="piranesi" ar={1319 / 1800} />
+            <Plate name="wormianum" ar={1500 / 1186} />
           </div>
           <div className="pp-head__text">
             <a className="pp-back" href="#cap-2">
@@ -1292,7 +1292,7 @@ function ProjectsPage() {
             </p>
           </div>
           <p className="pp-cap">
-            <span>Fig. 05</span> G. B. Piranesi, <i>A roda gigante</i>, c. 1749–50
+            <span>Fig. 05</span> Museu de Ole Worm, <i>Musei Wormiani Historia</i>, 1655 · Wellcome Collection, CC BY 4.0
           </p>
         </header>
 

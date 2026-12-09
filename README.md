@@ -32,7 +32,7 @@ CircularGallery (galeria de telas), EchoText (sobrenome), LightRays (luz do hero
 
 ## Créditos das imagens
 
-Gravuras em domínio público: Albrecht Dürer (*Melencolia I*, *O desenhista e o alaúde*, céu do norte), Agostino Ramelli (*A roda de livros*), E. Viollet-le-Duc (corte da catedral de Paris), Matthäus Merian (vista de Unna), Jost Amman (*O relojoeiro*) e G. B. Piranesi (aquedutos Giulia, Tepula e Marcia; *A roda gigante*, dos *Cárceres*). Busto de mulher velada, atribuído a Raffaelle Monti: escaneamento do Scan the World.
+Gravuras em domínio público: Albrecht Dürer (*Melencolia I*, *O desenhista e o alaúde*, céu do norte), Agostino Ramelli (*A roda de livros*), Rembrandt (*Fausto*, National Gallery of Art, CC0), Georgius Agricola (bomba de corrente, *De re metallica*), E. Viollet-le-Duc (corte da catedral de Paris), Matthäus Merian (vista de Unna), Jost Amman (*O relojoeiro*) e G. B. Piranesi (aquedutos Giulia, Tepula e Marcia). *Musei Wormiani Historia* (1655): Wellcome Collection, CC BY 4.0. Busto de mulher velada, atribuído a Raffaelle Monti: escaneamento do Scan the World.
 
 ## Deploy na Vercel
 

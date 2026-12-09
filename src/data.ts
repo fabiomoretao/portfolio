@@ -179,6 +179,8 @@ export type Chapter = {
    *   'line'   → versão desenho de linha gerada da gravura (testada e descartada nas gravuras com hachura)
    */
   plate: { name: string; ar: number; fig: string; work: string; author: string; date: string; frag: [number, number, number, number]; art?: 'line' | 'invert' };
+  /** gravura desenhada na janela gótica, ao lado do texto de abertura (outra obra, para não repetir a capa) */
+  win?: { name: string; ar: number; crop: [number, number, number, number]; work: string; author: string; date: string };
   projects: string[];
 };
 
@@ -191,6 +193,7 @@ export const chapters: Chapter[] = [
     kicker: 'Trajetória e stack',
     lead: 'Sou desenvolvedor full-stack e trabalho no time de P&D da Chiptronic, numa plataforma de telemetria veicular que processa dados de frotas em grande volume. Antes disso, fui estagiário de suporte de TI na Prefeitura de Timburi.',
     plate: { name: 'melencolia', ar: 1398 / 1800, frag: [0.52, 0, 1, 0.62], fig: '02', work: 'Melencolia I', author: 'Albrecht Dürer', date: '1514' },
+    win: { name: 'faust', ar: 1129 / 1500, crop: [0.04, 0.02, 0.86, 0.88], work: 'Fausto', author: 'Rembrandt', date: 'c. 1652' },
     projects: []
   },
   {
@@ -201,6 +204,7 @@ export const chapters: Chapter[] = [
     kicker: 'Três em destaque',
     lead: 'Três projetos escolhidos para mostrar como trabalho: um portal público com área de parceiros e dois SaaS desenvolvidos em equipe.',
     plate: { name: 'ramelli', ar: 1241 / 1800, frag: [0.05, 0.2, 0.62, 0.9], fig: '03', work: 'A roda de livros', author: 'Agostino Ramelli', date: '1588' },
+    win: { name: 'agricola', ar: 944 / 1500, crop: [0, 0, 1, 1], work: 'Bomba de corrente, De re metallica', author: 'Georgius Agricola', date: '1556' },
     projects: ['timburi', 'bancada', 'mindflow']
   },
   {
