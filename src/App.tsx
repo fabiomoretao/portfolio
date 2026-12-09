@@ -155,8 +155,9 @@ function Sky() {
       const dx = px - cx;
       const dy = py - cy;
       rot.style.transform = `rotate(${ang}deg)`;
-      rot.style.setProperty('--mx', `${cx + dx * Math.cos(a) - dy * Math.sin(a)}px`);
-      rot.style.setProperty('--my', `${cy + dx * Math.sin(a) + dy * Math.cos(a)}px`);
+      // variáveis só no elemento que as usa: recalcular o estilo de um elemento, não do hero inteiro
+      lit.style.setProperty('--mx', `${(cx + dx * Math.cos(a) - dy * Math.sin(a)).toFixed(1)}px`);
+      lit.style.setProperty('--my', `${(cy + dx * Math.sin(a) + dy * Math.cos(a)).toFixed(1)}px`);
     };
     const put = (x: number, y: number) => {
       const r = sky.getBoundingClientRect();
@@ -224,9 +225,15 @@ function Sky() {
     let last = 0;
     let t0 = 0;
     let visible = true;
+    const lightEl = hero.querySelector<HTMLElement>('.hero__light');
     const tick = (t: number) => {
       raf = 0;
       if (!visible) return;
+      // sem o mouse mexendo, o céu gira e a luz passeia devagar: 30 quadros por segundo bastam
+      if (last && t - last < 31 && (!hover || t - lastMove > IDLE)) {
+        raf = requestAnimationFrame(tick);
+        return;
+      }
       if (!t0) t0 = t;
       const dt = last ? Math.min(0.1, (t - last) / 1000) : 0;
       last = t;
@@ -249,8 +256,10 @@ function Sky() {
       heroLight.x = cur.x;
       heroLight.y = cur.y;
       const sc = r.width / (hero.offsetWidth || 1);
-      hero.style.setProperty('--lx', `${((cur.x - r.left) / sc).toFixed(1)}px`);
-      hero.style.setProperty('--ly', `${((cur.y - r.top) / sc).toFixed(1)}px`);
+      if (lightEl) {
+        lightEl.style.setProperty('--lx', `${((cur.x - r.left) / sc).toFixed(1)}px`);
+        lightEl.style.setProperty('--ly', `${((cur.y - r.top) / sc).toFixed(1)}px`);
+      }
       raf = requestAnimationFrame(tick);
     };
     const io = new IntersectionObserver(([e]) => {
@@ -310,9 +319,10 @@ function useHeroParallax() {
     const sky = { x: 0, y: 0 };
     const kx = gsap.quickTo(sky, 'x', { ...opts, onUpdate: () => paint() });
     const ky = gsap.quickTo(sky, 'y', opts);
+    const skyEl = hero.querySelector<HTMLElement>('.hero__sky');
     const paint = () => {
-      hero.style.setProperty('--px', sky.x.toFixed(4));
-      hero.style.setProperty('--py', sky.y.toFixed(4));
+      skyEl?.style.setProperty('--px', sky.x.toFixed(4));
+      skyEl?.style.setProperty('--py', sky.y.toFixed(4));
     };
     const to = (x: number, y: number) => {
       sx(x * -46);
@@ -351,7 +361,7 @@ function Hero() {
           intensity={0.28}
           followMouse
           mouseInfluence={0.08}
-          noiseAmount={0.06}
+          maxDevicePixelRatio={0.5}
         />
       </div>
 

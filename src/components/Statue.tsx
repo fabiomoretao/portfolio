@@ -46,6 +46,7 @@ float snoise(vec3 v){
 `;
 
 // Leve variação de tom, como mármore de verdade (sem relevo procedural).
+// O ruído é calculado por vértice (dezenas de milhares) e não por pixel (milhões): bem mais leve.
 // Nenhuma rachadura ou mancha: a forma é só a do scan.
 // O material é 100% opaco, inclusive a base; na entrada a estátua sai do escuro.
 const BG = new THREE.Vector3(18 / 255, 18 / 255, 18 / 255); // #121212, já no espaço de saída (sRGB)
@@ -57,17 +58,17 @@ function marble(fade: { value: THREE.Vector2 }, reveal: { value: number }) {
     shader.uniforms.uReveal = reveal;
     shader.uniforms.uBg = { value: BG };
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 vObj;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position;');
-    shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>\nvarying vec3 vObj;\nuniform vec2 uFade;\nuniform float uReveal;\nuniform vec3 uBg;\n${NOISE}`)
+      .replace('#include <common>', `#include <common>\nvarying float vTone;\n${NOISE}`)
       .replace(
-        '#include <color_fragment>',
-        `#include <color_fragment>
-        float mott = snoise(vObj * 2.2) * 0.6 + snoise(vObj * 6.0) * 0.4;
-        float speck = snoise(vObj * 90.0);
-        diffuseColor.rgb *= 1.0 - 0.1 * mott - 0.06 * smoothstep(0.5, 1.0, speck);`
-      )
+        '#include <begin_vertex>',
+        `#include <begin_vertex>
+        float mott = snoise(position * 2.2) * 0.6 + snoise(position * 6.0) * 0.4;
+        float speck = snoise(position * 90.0);
+        vTone = 1.0 - 0.1 * mott - 0.06 * smoothstep(0.5, 1.0, speck);`
+      );
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', `#include <common>\nvarying float vTone;\nuniform vec2 uFade;\nuniform float uReveal;\nuniform vec3 uBg;`)
+      .replace('#include <color_fragment>', `#include <color_fragment>\n        diffuseColor.rgb *= vTone;`)
       // depois da luz e da conversão de cor: na entrada, a estátua sai do escuro (sem transparência)
       .replace(
         '#include <fog_fragment>',
@@ -183,7 +184,8 @@ export default function Statue({
 
     let renderer: THREE.WebGLRenderer | null = null;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: !touch, alpha: true, powerPreference: 'high-performance' });
+      // antialias (MSAA) só em telas comuns: em telas densas (retina, celular) a própria densidade já suaviza as bordas
+      renderer = new THREE.WebGLRenderer({ antialias: !touch && window.devicePixelRatio < 1.5, alpha: true, powerPreference: 'high-performance' });
     } catch {
       renderer = null;
     }
@@ -206,7 +208,8 @@ export default function Statue({
       };
     }
     const gl = renderer;
-    const dpr = Math.min(window.devicePixelRatio, touch ? 1.5 : 2);
+    // o mármore é liso: 1,5x já fica nítido e custa bem menos que 2x (ou 3x no celular)
+    const dpr = Math.min(window.devicePixelRatio, 1.5);
     renderer.setPixelRatio(dpr);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.0;
@@ -503,9 +506,18 @@ export default function Statue({
     mounting = false;
 
     const settling = () => drag.on || Math.abs(rot.x) + Math.abs(rot.y) + Math.abs(vel.x) + Math.abs(vel.y) > 0.0005;
+    let lastDraw = 0;
     const tick = () => {
       raf = 0;
       if (!visible) return;
+      // parada (sem arrastar nem mouse por perto) e já revelada, ela só balança devagar: 30 quadros por segundo bastam
+      const now = performance.now();
+      const calm = !drag.on && now - ptr.last > 2500 && clock.getElapsedTime() - start > 2.6;
+      if (calm && now - lastDraw < 31) {
+        if (!reduce) raf = requestAnimationFrame(tick);
+        return;
+      }
+      lastDraw = now;
       draw(clock.getElapsedTime());
       // com movimento reduzido, só anima enquanto arrasta ou volta
       if (!reduce || settling()) raf = requestAnimationFrame(tick);
