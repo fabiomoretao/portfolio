@@ -66,7 +66,18 @@ const FIGURES: [number, number, number][] = [
 const POLE = [0.455, 0.505];
 // a luz do hero (a mesma que acende o céu e o mármore), em coordenadas da tela;
 // r é o raio da claridade que se espalha na rolagem até o hero virar pergaminho
-const heroLight = { x: -9999, y: -9999, r: 0 };
+const heroLight = { x: -9999, y: -9999, r: 0, lx: -9999, ly: -9999 };
+
+/** Põe a claridade (um disco de 1024 px, ver .hero__light) no lugar e no tamanho da luz,
+ *  só com transform: o navegador compõe, sem repintar o degradê. */
+let lightEl: HTMLElement | null = null;
+function placeLight() {
+  if (!lightEl || !lightEl.isConnected) lightEl = document.querySelector<HTMLElement>('.hero__light');
+  if (!lightEl) return;
+  const on = heroLight.r > 1;
+  lightEl.style.visibility = on ? 'visible' : 'hidden';
+  if (on) lightEl.style.transform = `translate3d(${heroLight.lx.toFixed(1)}px, ${heroLight.ly.toFixed(1)}px, 0) scale(${(heroLight.r / 512).toFixed(4)})`;
+}
 
 /** A luz cobre a estátua: a estátua some onde a claridade já é papel (máscara inversa da luz),
  *  e o nome, que fica por cima, continua legível. */
@@ -175,6 +186,9 @@ function Sky() {
       lit.style.setProperty('--my', `${(cy + dx * Math.sin(a) + dy * Math.cos(a)).toFixed(1)}px`);
     };
     const put = (x: number, y: number) => {
+      // com a claridade da rolagem crescendo, o céu para (ele só esmaece e some):
+      // girar e mover a luz do mapa por baixo dela é trabalho que não se vê
+      if (heroLight.r > 1) return;
       const r = sky.getBoundingClientRect();
       px = x - r.left;
       py = y - r.top;
@@ -240,7 +254,6 @@ function Sky() {
     let last = 0;
     let t0 = 0;
     let visible = true;
-    const lightEl = hero.querySelector<HTMLElement>('.hero__light');
     const tick = (t: number) => {
       raf = 0;
       if (!visible) return;
@@ -252,7 +265,7 @@ function Sky() {
       if (!t0) t0 = t;
       const dt = last ? Math.min(0.1, (t - last) / 1000) : 0;
       last = t;
-      ang -= SPEED * dt;
+      if (heroLight.r <= 1) ang -= SPEED * dt;
       // o mesmo passeio da luz da estátua (Statue.tsx), para a luz do céu e a do mármore andarem juntas
       const k = t / 1000;
       const r = hero.getBoundingClientRect();
@@ -272,10 +285,9 @@ function Sky() {
       heroLight.y = cur.y;
       if (heroLight.r > 1) maskStatue();
       const sc = r.width / (hero.offsetWidth || 1);
-      if (lightEl) {
-        lightEl.style.setProperty('--lx', `${((cur.x - r.left) / sc).toFixed(1)}px`);
-        lightEl.style.setProperty('--ly', `${((cur.y - r.top) / sc).toFixed(1)}px`);
-      }
+      heroLight.lx = (cur.x - r.left) / sc;
+      heroLight.ly = (cur.y - r.top) / sc;
+      if (heroLight.r > 1) placeLight();
       raf = requestAnimationFrame(tick);
     };
     const io = new IntersectionObserver(([e]) => {
@@ -951,7 +963,6 @@ function useStory() {
       /* PRÓLOGO: a luz da sala se acende. A claridade nasce de onde está a luz (a do cursor,
          ou a que passeia sozinha), se espalha até cobrir a tela de pergaminho; o céu e os raios
          somem por baixo dela, a estátua estoura na luz e some, e o nome vira tinta sobre o papel */
-      const light = document.querySelector<HTMLElement>('.hero__light');
       const heroEl = document.querySelector<HTMLElement>('.hero');
       const glow = { t: 0 };
       const paintLight = () => {
@@ -959,10 +970,7 @@ function useStory() {
         const r = 3.2 * Math.hypot(window.innerWidth, window.innerHeight) * glow.t * glow.t;
         heroLight.r = r;
         maskStatue();
-        if (light) {
-          light.style.setProperty('--lr', `${r.toFixed(1)}px`);
-          light.style.visibility = r > 1 ? 'visible' : 'hidden';
-        }
+        placeLight();
         heroEl?.classList.toggle('is-lit', glow.t >= 0.999);
       };
       gsap

@@ -435,6 +435,13 @@ const LightRays = ({
         applyResize();
       }
       if (lost) return;
+      // apagado por quem está por fora (o hero some os raios na rolagem): não desenha, só espera voltar
+      const host = container.parentElement;
+      if (host && host.style.opacity === '0') {
+        last = now;
+        if (visible && pageVisible) raf = requestAnimationFrame(frame);
+        return;
+      }
       const s = settingsRef.current;
       const dt = clamp((now - last) / 1000 || 0, 0, 0.05);
       last = Math.max(last, now);

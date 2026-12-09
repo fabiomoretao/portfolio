@@ -486,6 +486,8 @@ export default function Statue({ className = '', src = './veiled.json' }: { clas
 
     const settling = () => drag.on || Math.abs(rot.x) + Math.abs(rot.y) + Math.abs(vel.x) + Math.abs(vel.y) > 0.0005;
     let lastDraw = 0;
+    let frozen = 0;
+    let frozenAt = 0;
     const tick = () => {
       raf = 0;
       if (!visible) return;
@@ -496,8 +498,22 @@ export default function Statue({ className = '', src = './veiled.json' }: { clas
         if (!reduce) raf = requestAnimationFrame(tick);
         return;
       }
+      // a luz da rolagem está cobrindo a estátua (ou ela já sumiu): fica no último quadro.
+      // Ela só clareia e é apagada pela luz, e redesenhar o WebGL na tela toda por baixo
+      // da máscara e do filtro é o que mais pesava na rolagem do hero
+      const t = clock.getElapsedTime();
+      if (host.classList.contains('is-lighting') || host.style.visibility === 'hidden') {
+        if (!frozenAt) frozenAt = t;
+        if (!reduce) raf = requestAnimationFrame(tick);
+        return;
+      }
+      // o tempo parado não conta: ao voltar ela segue do mesmo ponto do balanço, sem pular
+      if (frozenAt) {
+        frozen += t - frozenAt;
+        frozenAt = 0;
+      }
       lastDraw = now;
-      draw(clock.getElapsedTime());
+      draw(t - frozen);
       // com movimento reduzido, só anima enquanto arrasta ou volta
       if (!reduce || settling()) raf = requestAnimationFrame(tick);
     };

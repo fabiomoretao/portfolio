@@ -448,24 +448,32 @@ html[data-surface='paper'] .nav .star {
   opacity: 0.9;
 }
 
-/* a luz da sala: claridade da cor do pergaminho, com miolo cheio e borda que se dissolve */
+/* a luz da sala: claridade da cor do pergaminho, com miolo cheio e borda que se dissolve.
+   É um disco de tamanho fixo, posto e ampliado só com transform (ver placeLight em App.tsx):
+   mudar o degradê a cada quadro obrigava a repintar a tela inteira na rolagem */
 .hero__light {
-  --lr: 0px;
   position: absolute;
-  inset: 0;
+  left: 0;
+  top: 0;
+  width: 1024px;
+  height: 1024px;
+  margin: -512px 0 0 -512px;
   z-index: 1;
   visibility: hidden;
   pointer-events: none;
+  border-radius: 50%;
+  transform-origin: 50% 50%;
+  will-change: transform;
   /* miolo cheio em 32% do raio e uma queda longa: nasce como um brilho, não como um disco */
   background: radial-gradient(
-    circle at var(--lx, 50%) var(--ly, 30%),
+    circle closest-side,
     #efe9dc 0,
-    #efe9dc calc(var(--lr) * 0.32),
-    rgba(239, 233, 220, 0.82) calc(var(--lr) * 0.45),
-    rgba(239, 233, 220, 0.5) calc(var(--lr) * 0.6),
-    rgba(239, 233, 220, 0.22) calc(var(--lr) * 0.76),
-    rgba(239, 233, 220, 0.06) calc(var(--lr) * 0.9),
-    rgba(239, 233, 220, 0) var(--lr)
+    #efe9dc 32%,
+    rgba(239, 233, 220, 0.82) 45%,
+    rgba(239, 233, 220, 0.5) 60%,
+    rgba(239, 233, 220, 0.22) 76%,
+    rgba(239, 233, 220, 0.06) 90%,
+    rgba(239, 233, 220, 0) 100%
   );
 }
 
