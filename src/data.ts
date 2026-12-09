@@ -100,21 +100,6 @@ export const projects: Project[] = [
     links: [{ label: 'Ver online', href: 'https://timburiturismo-dev.vercel.app/' }]
   },
   {
-    id: 'encontros',
-    name: 'Detecção de Encontros',
-    kind: 'Algoritmo · Node.js puro',
-    problem:
-      'Arquivos de geolocalização de pessoas monitoradas por tornozeleira e de vítimas com rastreador. A tarefa: achar todo par a menos de 20 metros no mesmo instante e classificar o encontro como protetiva, facção ou genérico.',
-    approach: [
-      'Agrupo as posições por timestamp, o que elimina de cara qualquer par de horários diferentes.',
-      'Dentro do grupo, ordeno por latitude e só comparo enquanto a diferença ainda permite menos de 20 m. A fórmula de Haversine dá a palavra final.',
-      'Leitura em blocos e ordenação externa (lotes de 100 mil registros em disco) quando a entrada vem fora de ordem.'
-    ],
-    stack: ['JavaScript', 'Node.js 22', 'Zero dependências'],
-    visual: 'haversine',
-    note: '7 datasets processados · os 2 com gabarito batem campo a campo, distâncias incluídas'
-  },
-  {
     id: 'bancada',
     name: 'Bancada',
     kind: 'SaaS · Trabalho de graduação',
@@ -142,6 +127,21 @@ export const projects: Project[] = [
     ],
     stack: ['Next.js 15', 'TypeScript', 'Tailwind 4', 'HeroUI', 'Zod', 'Vitest'],
     visual: 'tenants'
+  },
+  {
+    id: 'encontros',
+    name: 'Detecção de Encontros',
+    kind: 'Algoritmo · Node.js puro',
+    problem:
+      'Arquivos de geolocalização de pessoas monitoradas por tornozeleira e de vítimas com rastreador. A tarefa: achar todo par a menos de 20 metros no mesmo instante e classificar o encontro como protetiva, facção ou genérico.',
+    approach: [
+      'Agrupo as posições por timestamp, o que elimina de cara qualquer par de horários diferentes.',
+      'Dentro do grupo, ordeno por latitude e só comparo enquanto a diferença ainda permite menos de 20 m. A fórmula de Haversine dá a palavra final.',
+      'Leitura em blocos e ordenação externa (lotes de 100 mil registros em disco) quando a entrada vem fora de ordem.'
+    ],
+    stack: ['JavaScript', 'Node.js 22', 'Zero dependências'],
+    visual: 'haversine',
+    note: '7 datasets processados · os 2 com gabarito batem campo a campo, distâncias incluídas'
   }
 ];
 
