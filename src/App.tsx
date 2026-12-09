@@ -1279,7 +1279,7 @@ function ProjectsPage() {
       <main className="pp">
         <header className="pp-head">
           <div className="pp-head__art">
-            <Plate name="ramelli" ar={1241 / 1800} />
+            <Plate name="piranesi" ar={1319 / 1800} />
           </div>
           <div className="pp-head__text">
             <a className="pp-back" href="#cap-2">
@@ -1292,7 +1292,7 @@ function ProjectsPage() {
             </p>
           </div>
           <p className="pp-cap">
-            <span>Fig. 03</span> Agostino Ramelli, <i>A roda de livros</i>, 1588
+            <span>Fig. 05</span> G. B. Piranesi, <i>A roda gigante</i>, c. 1749–50
           </p>
         </header>
 
