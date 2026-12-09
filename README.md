@@ -34,6 +34,8 @@ CircularGallery (galeria de telas), EchoText (sobrenome), LightRays (luz do hero
 
 Gravuras em domínio público: Albrecht Dürer (*Melencolia I*, *O desenhista e o alaúde*, céu do norte), Agostino Ramelli (*A roda de livros*), Rembrandt (*Fausto*, National Gallery of Art, CC0), Georgius Agricola (bomba de corrente, *De re metallica*), E. Viollet-le-Duc (corte da catedral de Paris), Matthäus Merian (vista de Unna), Jost Amman (*O relojoeiro*) e G. B. Piranesi (aquedutos Giulia, Tepula e Marcia). *Musei Wormiani Historia* (1655): Wellcome Collection, CC BY 4.0. Busto de mulher velada, atribuído a Raffaelle Monti: escaneamento do Scan the World.
 
-## Deploy na Vercel
+## Deploy
 
-Importe o repositório na Vercel: framework **Vite**, build `npm run build`, saída `dist`.
+O site é publicado no GitHub Pages pelo workflow `.github/workflows/deploy.yml`, a cada push na `main`: https://fabiomoretao.github.io/portfolio/
+
+Na primeira vez, em **Settings → Pages**, a fonte deve ser **GitHub Actions**.
