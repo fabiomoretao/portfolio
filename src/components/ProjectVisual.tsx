@@ -18,6 +18,9 @@ const SERIF = "'Cormorant Garamond', Garamond, Georgia, serif";
 const ITAL: CSSProperties = { fontFamily: SERIF, fontStyle: 'italic', fontWeight: 600 };
 const CAPS: CSSProperties = { fontFamily: SERIF, fontWeight: 600, letterSpacing: '.16em', textTransform: 'uppercase' };
 
+// a estrela de quatro pontas do site (cursor, marca do nome), num quadro de 24 × 24
+const STAR = 'M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0Z';
+
 const useInk = () => 'pv' + useId().replace(/[^a-zA-Z0-9]/g, '');
 
 // hachuras de gravura: diagonal em tinta, diagonal em carmim e cruzada
@@ -429,12 +432,16 @@ function Haversine() {
       <text x="8" y="97" fill={RED} fontSize="14" style={ITAL}>janela de latitude</text>
       {pts.map(([x, y], i) => {
         const pair = i === 4 || i === 5;
+        // cada posição é uma estrela de quatro pontas, a mesma do cursor do site
+        const size = pair ? 15 : 12;
         return (
-          <g key={i} opacity={y > 104 && y < 144 ? 1 : 0.4}>
-            <line x1={x - 7} y1={y} x2={x + 7} y2={y} stroke={pair ? RED : INK} strokeWidth=".6" />
-            <line x1={x} y1={y - 7} x2={x} y2={y + 7} stroke={pair ? RED : INK} strokeWidth=".6" />
-            <circle cx={x} cy={y} r="3.2" fill={pair ? RED : INK} />
-          </g>
+          <path
+            key={i}
+            d={STAR}
+            transform={`translate(${x - size / 2} ${y - size / 2}) scale(${size / 24})`}
+            fill={pair ? RED : INK}
+            opacity={y > 104 && y < 144 ? 1 : 0.45}
+          />
         );
       })}
       <circle cx="218.5" cy="124" r="30" fill="none" stroke={RED} strokeWidth="1" className="pulse-ring" />
