@@ -38,11 +38,13 @@ type Engr = {
   crop: Crop;
   credit: string;
   label: string;
+  shots?: Shot[]; // telas do sistema, abertas na galeria (com a própria gravura ao fundo)
 };
 
-function Engraving({ name, ar, crop, credit, label, id, title }: Engr & { id: string; title: string }) {
+function Engraving({ name, ar, crop, credit, label, shots, id, title }: Engr & { id: string; title: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const plate = useRef<HTMLDivElement>(null);
+  const [from, setFrom] = useState<Box | null | undefined>(undefined);
   usePen(ref, {
     name,
     file: `${name}.f.pen.json`,
@@ -67,8 +69,16 @@ function Engraving({ name, ar, crop, credit, label, id, title }: Engr & { id: st
       </div>
       <div className="engr__row">
         <p className="engr__credit">{credit}</p>
-        <FilmButton id={id} title={title} anchor={plate} />
+        <span className="engr__links">
+          {shots && (
+            <button type="button" className="engr__more" onClick={() => setFrom(rectOf(plate.current))}>
+              Ver as {shots.length} telas <span aria-hidden="true">↗</span>
+            </button>
+          )}
+          <FilmButton id={id} title={title} anchor={plate} />
+        </span>
       </div>
+      {shots && from !== undefined && <Lightbox title={title} shots={shots} bg={name} from={from} onClose={() => setFrom(undefined)} />}
     </div>
   );
 }
@@ -79,7 +89,14 @@ const MINDFLOW: Engr = {
   ar: 1920 / 1360,
   crop: [0.5, 0.09, 0.93, 0.72],
   credit: 'G. B. Piranesi, aquedutos Giulia, Tepula e Marcia, 1756',
-  label: 'Gravura de um aqueduto com três canais, um sobre o outro, sobre um arco de passagem'
+  label: 'Gravura de um aqueduto com três canais, um sobre o outro, sobre um arco de passagem',
+  shots: [
+    { src: './shots/mindflow-1.jpg', cap: 'painel da clínica: indicadores e agenda do dia' },
+    { src: './shots/mindflow-2.jpg', cap: 'pacientes, com busca e situação do cadastro' },
+    { src: './shots/mindflow-3.jpg', cap: 'cadastro em etapas, já agendando a primeira sessão' },
+    { src: './shots/mindflow-4.jpg', cap: 'agenda com calendário e pagamentos pendentes' },
+    { src: './shots/mindflow-5.jpg', cap: 'financeiro: receitas, despesas e lucro do período' }
+  ]
 };
 
 /* ---------- TELAS: o sistema de verdade, desenhado a bico de pena ----------
@@ -97,7 +114,7 @@ type Box = { t: number; r: number; b: number; l: number };
 const HALL_BG: Record<string, { ar: number; crop: Crop }> = {
   merian: { ar: 1758 / 1301, crop: [0, 0.25, 1, 1] },
   amman: { ar: 1224 / 1640, crop: [0.02, 0.02, 0.98, 0.95] },
-  aquedutos: { ar: 1920 / 1360, crop: [0, 0, 1, 1] },
+  aquedutos: { ar: 1920 / 1360, crop: [0.02, 0.2, 0.98, 0.84] },
   celeste: { ar: 1, crop: [0, 0, 1, 1] }
 };
 
