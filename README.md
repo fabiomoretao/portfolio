@@ -113,7 +113,7 @@ Cada push na `main` roda o workflow `.github/workflows/deploy.yml`, que faz o bu
 | E. Viollet-le-Duc, corte da catedral de Paris, 1856 | Contato | Domínio público |
 | Matthäus Merian, vista de Unna | Galeria do Turismo Timburi | Domínio público |
 | Jost Amman, *O relojoeiro* | Galeria do Bancada | Domínio público |
-| G. B. Piranesi, aquedutos Giulia, Tepula e Marcia, 1756 | Prancha do MindFlow | Domínio público |
+| G. B. Piranesi, aquedutos Giulia, Tepula e Marcia, 1756 | Fundo da galeria do MindFlow | Domínio público |
 | *Musei Wormiani Historia*, 1655 | Apêndice | CC BY 4.0, Wellcome Collection |
 
 Busto de mulher velada, atribuído a Raffaelle Monti: escaneamento 3D do Scan the World.

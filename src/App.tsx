@@ -67,6 +67,21 @@ const POLE = [0.455, 0.505];
 // a luz do hero (a mesma que acende o céu e o mármore), em coordenadas da tela;
 // r é o raio da claridade que se espalha na rolagem até o hero virar pergaminho
 const heroLight = { x: -9999, y: -9999, r: 0 };
+
+/** A luz cobre a estátua: a estátua some onde a claridade já é papel (máscara inversa da luz),
+ *  e o nome, que fica por cima, continua legível. */
+function maskStatue() {
+  const st = document.querySelector<HTMLElement>('.hero__statue');
+  if (!st) return;
+  const on = heroLight.r > 1;
+  st.classList.toggle('is-lighting', on);
+  if (!on) return;
+  const rect = st.getBoundingClientRect();
+  const sc = rect.width / (st.offsetWidth || 1);
+  st.style.setProperty('--mx', `${((heroLight.x - rect.left) / sc).toFixed(1)}px`);
+  st.style.setProperty('--my', `${((heroLight.y - rect.top) / sc).toFixed(1)}px`);
+  st.style.setProperty('--mr', `${(heroLight.r / sc).toFixed(1)}px`);
+}
 const FLARE = 'rgb(206, 104, 117)'; // bordô suave: as figuras que acendem sozinhas
 
 // o anel graduado em bordô, fixo, enquanto o céu gira por baixo (como num astrolábio)
@@ -255,6 +270,7 @@ function Sky() {
       // a claridade da rolagem nasce de onde a luz está (ver .hero__light)
       heroLight.x = cur.x;
       heroLight.y = cur.y;
+      if (heroLight.r > 1) maskStatue();
       const sc = r.width / (hero.offsetWidth || 1);
       if (lightEl) {
         lightEl.style.setProperty('--lx', `${((cur.x - r.left) / sc).toFixed(1)}px`);
@@ -942,6 +958,7 @@ function useStory() {
         // o miolo (32% do raio) precisa passar da diagonal da tela para não sobrar canto escuro
         const r = 3.2 * Math.hypot(window.innerWidth, window.innerHeight) * glow.t * glow.t;
         heroLight.r = r;
+        maskStatue();
         if (light) {
           light.style.setProperty('--lr', `${r.toFixed(1)}px`);
           light.style.visibility = r > 1 ? 'visible' : 'hidden';
@@ -968,9 +985,9 @@ function useStory() {
         .to('.prologue__stage', { scale: 1.05, duration: 1 }, 0)
         .to('.hero__rays', { opacity: 0, duration: 0.4 }, 0.1)
         .to('.hero__sky', { opacity: 0, duration: 0.3 }, 0.5)
-        // o mármore estoura na claridade e se dissolve nela
-        .fromTo('.hero__statue', { filter: 'brightness(1)' }, { filter: 'brightness(1.9)', duration: 0.35 }, 0.25)
-        .to('.hero__statue', { autoAlpha: 0, duration: 0.27, ease: 'power1.in' }, 0.45)
+        // o mármore clareia com a luz chegando, e a luz passa por cima dele (máscara em maskStatue)
+        .fromTo('.hero__statue', { filter: 'brightness(1)' }, { filter: 'brightness(1.35)', duration: 0.35 }, 0.2)
+        .to('.hero__statue', { autoAlpha: 0, duration: 0.15, ease: 'power1.in' }, 0.65)
         .to('.hero__first', { color: '#1a1712', duration: 0.3 }, 0.3)
         // paralaxe na rolagem: a estátua (mais perto) sobe mais rápido que o nome
         .to('.hero__statue', { yPercent: -13, duration: 1 }, 0)

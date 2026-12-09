@@ -508,6 +508,32 @@ html[data-surface='paper'] .nav .star {
   pointer-events: none;
 }
 
+/* na rolagem, a luz passa por cima da estátua: a estátua some onde a luz já virou papel
+   (o inverso do degradê de .hero__light), e o nome continua por cima de tudo */
+.hero__statue.is-lighting {
+  --m: var(--mr, 0px);
+  -webkit-mask-image: radial-gradient(
+    circle at var(--mx, -9999px) var(--my, -9999px),
+    transparent 0,
+    transparent calc(var(--m) * 0.32),
+    rgba(0, 0, 0, 0.18) calc(var(--m) * 0.45),
+    rgba(0, 0, 0, 0.5) calc(var(--m) * 0.6),
+    rgba(0, 0, 0, 0.78) calc(var(--m) * 0.76),
+    rgba(0, 0, 0, 0.94) calc(var(--m) * 0.9),
+    #000 var(--m)
+  );
+  mask-image: radial-gradient(
+    circle at var(--mx, -9999px) var(--my, -9999px),
+    transparent 0,
+    transparent calc(var(--m) * 0.32),
+    rgba(0, 0, 0, 0.18) calc(var(--m) * 0.45),
+    rgba(0, 0, 0, 0.5) calc(var(--m) * 0.6),
+    rgba(0, 0, 0, 0.78) calc(var(--m) * 0.76),
+    rgba(0, 0, 0, 0.94) calc(var(--m) * 0.9),
+    #000 var(--m)
+  );
+}
+
 /* ---------- micro tipografia do hero ---------- */
 .hero__plaque,
 .hero__scroll {

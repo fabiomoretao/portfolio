@@ -4,9 +4,8 @@ import { gsap } from 'gsap';
 import CircularGallery from './reactbits/CircularGallery/CircularGallery';
 
 /* A prancha de cada projeto, no estilo do livro (tinta sobre o papel, carmim só como rubrica):
-     Turismo Timburi e Bancada → a primeira tela desenhada a bico de pena, com a galeria das telas
-     MindFlow                  → uma gravura (aqueduto de Piranesi) desenhada a bico de pena
-     Detecção de Encontros     → diagrama do algoritmo (Haversine) */
+     Turismo Timburi, Bancada e MindFlow → a primeira tela desenhada a bico de pena, com a galeria das telas
+     Detecção de Encontros               → diagrama do algoritmo (Haversine) */
 
 const INK = '#1a1712';
 const SOFT = 'rgba(26,23,18,.62)';
@@ -29,75 +28,6 @@ function Defs({ id }: { id: string }) {
     </defs>
   );
 }
-
-/* ---------- GRAVURA: a cena desenhada a bico de pena pela rolagem (ver App.tsx, .engr) ---------- */
-
-type Engr = {
-  name: string;
-  ar: number; // largura / altura da prancha inteira
-  crop: Crop;
-  credit: string;
-  label: string;
-  shots?: Shot[]; // telas do sistema, abertas na galeria (com a própria gravura ao fundo)
-};
-
-function Engraving({ name, ar, crop, credit, label, shots, id, title }: Engr & { id: string; title: string }) {
-  const ref = useRef<HTMLCanvasElement>(null);
-  const plate = useRef<HTMLDivElement>(null);
-  const [from, setFrom] = useState<Box | null | undefined>(undefined);
-  usePen(ref, {
-    name,
-    file: `${name}.f.pen.json`,
-    ar,
-    crop,
-    fit: 'slice',
-    color: PEN_INK,
-    paper: PARCHMENT,
-    line: 1,
-    hatchLine: 0.6,
-    hatchAlpha: 0.55,
-    gap: 4.5,
-    streams: 7,
-    // só o desenho: contornos e hachura, em tinta (sem revelar a imagem no fim)
-    phases: { c: [0, 0.55], h: [0.35, 1], d: null }
-  });
-  const car = ((crop[2] - crop[0]) * ar) / (crop[3] - crop[1]);
-  return (
-    <div className="engr">
-      <div ref={plate} className="engr__plate" style={{ aspectRatio: car }} role="img" aria-label={label}>
-        <canvas ref={ref} className="pen engr__pen" />
-      </div>
-      <div className="engr__row">
-        <p className="engr__credit">{credit}</p>
-        <span className="engr__links">
-          {shots && (
-            <button type="button" className="engr__more" onClick={() => setFrom(rectOf(plate.current))}>
-              Ver as {shots.length} telas <span aria-hidden="true">↗</span>
-            </button>
-          )}
-          <FilmButton id={id} title={title} anchor={plate} />
-        </span>
-      </div>
-      {shots && from !== undefined && <Lightbox title={title} shots={shots} bg={name} from={from} onClose={() => setFrom(undefined)} />}
-    </div>
-  );
-}
-
-// MindFlow: três águas no mesmo aqueduto, cada uma no seu canal
-const MINDFLOW: Engr = {
-  name: 'aquedutos',
-  ar: 1920 / 1360,
-  crop: [0.5, 0.09, 0.93, 0.72],
-  credit: 'G. B. Piranesi, aquedutos Giulia, Tepula e Marcia, 1756',
-  label: 'Gravura de um aqueduto com três canais, um sobre o outro, sobre um arco de passagem',
-  shots: [
-    { src: './shots/mindflow-1.jpg', cap: 'painel da clínica: indicadores e agenda do dia' },
-    { src: './shots/mindflow-2.jpg', cap: 'pacientes, com busca e situação do cadastro' },
-    { src: './shots/mindflow-3.jpg', cap: 'cadastro em etapas, já agendando a primeira sessão' },
-    { src: './shots/mindflow-4.jpg', cap: 'agenda com calendário e pagamentos pendentes' },
-    { src: './shots/mindflow-5.jpg', cap: 'financeiro: receitas, despesas e lucro do período' }
-  ]
-};
 
 /* ---------- TELAS: o sistema de verdade, desenhado a bico de pena ----------
    A primeira tela é traçada em tinta (contornos e hachura) enquanto o case sobe e fica como desenho.
@@ -364,6 +294,20 @@ const TIMBURI_SCREENS: Screens = {
   ]
 };
 
+const MINDFLOW_SCREENS: Screens = {
+  pen: 'mindflow-1',
+  title: 'MindFlow',
+  bg: 'aquedutos',
+  label: 'Telas do MindFlow',
+  shots: [
+    { src: './shots/mindflow-1.jpg', cap: 'painel da clínica: indicadores e agenda do dia' },
+    { src: './shots/mindflow-2.jpg', cap: 'pacientes, com busca e situação do cadastro' },
+    { src: './shots/mindflow-3.jpg', cap: 'cadastro em etapas, já agendando a primeira sessão' },
+    { src: './shots/mindflow-4.jpg', cap: 'agenda com calendário e pagamentos pendentes' },
+    { src: './shots/mindflow-5.jpg', cap: 'financeiro: receitas, despesas e lucro do período' }
+  ]
+};
+
 const BANCADA_SCREENS: Screens = {
   pen: 'bancada-1',
   title: 'Bancada',
@@ -436,7 +380,7 @@ export default function ProjectVisual({ id }: { id: string }) {
     case 'bancada':
       return <ScreenPlate {...BANCADA_SCREENS} id="bancada" />;
     case 'mindflow':
-      return <Engraving {...MINDFLOW} id="mindflow" title="MindFlow" />;
+      return <ScreenPlate {...MINDFLOW_SCREENS} id="mindflow" />;
     case 'encontros':
       return <Haversine />;
     default:
