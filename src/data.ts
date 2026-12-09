@@ -115,20 +115,6 @@ export const projects: Project[] = [
     note: '7 datasets processados · os 2 com gabarito batem campo a campo, distâncias incluídas'
   },
   {
-    id: 'transport',
-    name: 'TransportSolver',
-    kind: 'Programação linear · Web',
-    problem:
-      'Origens com oferta, destinos com demanda e um custo por rota: quanto enviar por cada caminho para gastar o mínimo?',
-    approach: [
-      'Cada rota vira uma variável xᵢⱼ ≥ 0, e o modelo é montado e resolvido no próprio navegador, sem servidor.',
-      'Quando oferta e demanda não fecham, crio uma origem ou um destino fictício com custo zero e explico na tela o excesso ou a falta.',
-      'O resultado sai em três visões: tabela de alocações, diagrama de fluxo e a formulação matemática. Exporta em PDF.'
-    ],
-    stack: ['React 18', 'Vite', 'Zustand', 'javascript-lp-solver', 'jsPDF'],
-    visual: 'transport'
-  },
-  {
     id: 'bancada',
     name: 'Bancada',
     kind: 'SaaS · Trabalho de graduação',
@@ -156,32 +142,6 @@ export const projects: Project[] = [
     ],
     stack: ['Next.js 15', 'TypeScript', 'Tailwind 4', 'HeroUI', 'Zod', 'Vitest'],
     visual: 'tenants'
-  },
-  {
-    id: 'kyf',
-    name: 'Know Your Fan',
-    kind: 'Front-end · Processo seletivo',
-    problem:
-      'Uma organização de e-sports quer conhecer o próprio fã a fundo para oferecer experiências personalizadas.',
-    approach: [
-      'Cadastro guiado em 4 etapas: dados e interesses, verificação de identidade, redes sociais e perfis de e-sports.',
-      'Back-end fora do escopo por prazo: as integrações foram simuladas na interface, e a especificação (SRS) foi documentada.'
-    ],
-    stack: ['React 18', 'TypeScript', 'Tailwind', 'shadcn/ui', 'React Query'],
-    visual: 'stepper'
-  },
-  {
-    id: 'estoque',
-    name: 'Gestor de Estoque',
-    kind: 'SPA · Offline',
-    problem: 'Controlar um inventário completo sem nenhuma infraestrutura de back-end.',
-    approach: [
-      'Dashboard com total de tipos, unidades em estoque, itens dos últimos 10 dias e alerta de estoque abaixo de 10.',
-      'CRUD completo com rotas no cliente e persistência em localStorage.'
-    ],
-    stack: ['React', 'TypeScript', 'React Router', 'CSS Modules'],
-    visual: 'stock',
-    links: [{ label: 'Ver online', href: 'https://gestor-de-estoque-umber.vercel.app' }]
   }
 ];
 
