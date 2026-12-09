@@ -2,15 +2,22 @@ import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import { bootDone, onSiteReady } from '../lib/boot';
 
 /**
- * Cabeça do Davi de Michelangelo, com luz dramática e recorte violeta.
+ * Busto de mulher velada (atribuído a Raffaelle Monti), com luz dramática e contraluz bordô.
  * Com o mouse sobre o hero, a luz principal vem da direção do cursor.
  *
- * Modelo: scan do molde KAS2232 do SMK (Statens Museum for Kunst), domínio público (CC0),
- * em public/veiled.json (glTF com buffer embutido).
+ * Modelo: escaneamento do Scan the World, em public/veiled.json (glTF com buffer embutido).
  * Para trocar a estátua, aponte `src` para qualquer outro .glb ou .gltf.
+ *
+ * Sem WebGL, se o modelo falhar ou demorar demais, entra no lugar uma foto da mesma estátua
+ * (public/veiled-poster.webp), na mesma posição e no mesmo tamanho.
  */
+
+const POSTER = './veiled-poster.webp';
+const POSTER_HALF_W = 0.62; // meia largura da foto, em alturas do busto (a foto é centrada na cabeça)
+const LOAD_LIMIT = 15000; // ms até mostrar a foto se o modelo ainda não chegou
 
 const NOISE = /* glsl */ `
 vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
@@ -126,23 +133,87 @@ export default function Statue({
     if (!host) return;
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let renderer: THREE.WebGLRenderer;
+    // celular: menos pixels e sem antialias (a GPU é mais fraca e a tela já é densa)
+    const touch = window.matchMedia('(pointer: coarse)').matches;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
+    camera.position.set(0, 0, 8.4);
+    const HEIGHT = 4.2; // altura do busto (a base sai pela borda de baixo)
+    const pivot = new THREE.Group();
+    scene.add(pivot);
+
+    let W = 1;
+    let H = 1;
+    let baseY = -0.05;
+    let bustW = 3;
+
+    // foto de reserva: mesma posição e escala do modelo (ver fit)
+    const poster = document.createElement('img');
+    poster.className = 'hero__statue-poster';
+    poster.alt = '';
+    poster.decoding = 'async';
+    let posterOn = false;
+    const place = () => {
+      const visH = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      const u = H / visH; // px por unidade do mundo
+      const h = HEIGHT * pivot.scale.y * u;
+      const w = 2 * POSTER_HALF_W * HEIGHT * pivot.scale.y * u;
+      poster.style.width = `${w}px`;
+      poster.style.height = `${h}px`;
+      poster.style.left = `${W / 2 - w / 2}px`;
+      poster.style.top = `${H / 2 - baseY * u - h / 2}px`;
+      host.dataset.box = [W / 2 - w / 2, H / 2 - baseY * u - h / 2, w, h].map(v => v.toFixed(1)).join(',');
+    };
+    const showPoster = () => {
+      if (posterOn) return;
+      posterOn = true;
+      poster.src = POSTER;
+      place();
+      host.appendChild(poster);
+      bootDone('statue');
+      onSiteReady(() => requestAnimationFrame(() => poster.classList.add('is-on')));
+    };
+    const hidePoster = () => {
+      if (!posterOn) return;
+      posterOn = false;
+      poster.classList.remove('is-on');
+      window.setTimeout(() => poster.remove(), 1200);
+    };
+
+    let renderer: THREE.WebGLRenderer | null = null;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer = new THREE.WebGLRenderer({ antialias: !touch, alpha: true, powerPreference: 'high-performance' });
     } catch {
-      return; // sem WebGL: o hero segue só com a tipografia
+      renderer = null;
     }
-    const dpr = Math.min(window.devicePixelRatio, 2);
+    if (!renderer) {
+      // sem WebGL: a foto ocupa o lugar do modelo
+      const fitOnly = () => {
+        W = host.clientWidth || 1;
+        H = host.clientHeight || 1;
+        camera.aspect = W / H;
+        fitScale();
+        place();
+      };
+      const ro0 = new ResizeObserver(fitOnly);
+      ro0.observe(host);
+      fitOnly();
+      showPoster();
+      return () => {
+        ro0.disconnect();
+        poster.remove();
+      };
+    }
+    const gl = renderer;
+    const dpr = Math.min(window.devicePixelRatio, touch ? 1.5 : 2);
     renderer.setPixelRatio(dpr);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.0;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.setClearColor(0x000000, 0);
     host.appendChild(renderer.domElement);
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
-    camera.position.set(0, 0, 8.4);
+    renderer.domElement.addEventListener('webglcontextlost', showPoster);
 
     // luz de chave fria vinda de cima, recorte violeta por trás, preenchimento quase nulo
     scene.add(new THREE.HemisphereLight(0x8a8a8a, 0x020104, 0.1));
@@ -164,9 +235,6 @@ export default function Statue({
     under.position.set(0, -2.6, 1.6);
     scene.add(under);
 
-    const HEIGHT = 4.2; // altura do busto (a base sai pela borda de baixo)
-    const pivot = new THREE.Group();
-    scene.add(pivot);
     const fade = { value: new THREE.Vector2(-99, -98) };
     const reveal = { value: 0 };
     const mat = marble(fade, reveal);
@@ -219,10 +287,22 @@ export default function Statue({
         pivot.add(mesh);
       });
       loaded = true;
-      start = clock.getElapsedTime();
-      if (reduce) draw(start + 10);
+      window.clearTimeout(slow);
+      bootDone('statue');
+      if (siteReady) start = clock.getElapsedTime();
+      if (posterOn) hidePoster();
+      if (reduce) draw(clock.getElapsedTime() + 10);
     };
-    const onFail = (err: unknown) => console.error('Statue: falha ao carregar o modelo', err);
+    const onFail = (err: unknown) => {
+      console.error('Statue: falha ao carregar o modelo', err);
+      showPoster();
+    };
+    // rede lenta: a foto entra enquanto o modelo não chega (e sai quando ele chegar)
+    const slow = window.setTimeout(() => {
+      if (!loaded) showPoster();
+    }, LOAD_LIMIT);
+    // a entrada da estátua (sair do escuro) espera a tela de carregamento sair
+    let siteReady = false;
     if (/\.json$/i.test(src)) {
       loadGltfJson(src)
         .then(buf => loader.parse(buf, '', onModel, onFail))
@@ -232,13 +312,9 @@ export default function Statue({
     }
 
 
-    let W = 1;
-    let H = 1;
-    let baseY = -0.05;
-    let bustW = 3;
     // escala pela altura e pela largura disponíveis; o topo da cabeça fica a ~12% do topo
     // (no celular, abaixo do nome) e a base se dissolve antes da borda de baixo
-    const fit = () => {
+    function fitScale() {
       const visH = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
       const visW = visH * camera.aspect;
       const mobile = camera.aspect < 0.8;
@@ -248,11 +324,15 @@ export default function Statue({
       pivot.scale.setScalar(sc);
       const top = visH / 2 - visH * (mobile ? 0.31 : 0.15);
       baseY = top - (HEIGHT * sc) / 2;
+    }
+    const fit = () => {
+      fitScale();
+      place();
     };
     const resize = () => {
       W = host.clientWidth || 1;
       H = host.clientHeight || 1;
-      renderer.setSize(W, H, false);
+      gl.setSize(W, H, false);
       camera.aspect = W / H;
       // topo da cabeça logo abaixo do menu; no celular, abaixo do nome
       fit();
@@ -366,7 +446,7 @@ export default function Statue({
     const draw = (t: number) => {
       const dt = Math.min(0.25, Math.max(0, t - lastT));
       lastT = t;
-      const k = loaded ? Math.min(1, (t - start) / 2.4) : 0;
+      const k = loaded && siteReady ? Math.min(1, (t - start) / 2.4) : 0;
       const ease = 1 - Math.pow(1 - k, 4);
       if (drag.on) {
         // segue o arraste com leve suavização
@@ -409,8 +489,18 @@ export default function Statue({
         onLightRef.current(az, el);
       }
 
-      renderer.render(scene, camera);
+      gl.render(scene, camera);
     };
+
+    let mounting = true;
+    const offReady = onSiteReady(() => {
+      siteReady = true;
+      if (loaded) start = clock.getElapsedTime();
+      // a tela saiu pelo tempo máximo: a foto fica até o modelo chegar
+      else if (!mounting) showPoster();
+      if (reduce && loaded) draw(clock.getElapsedTime() + 10);
+    });
+    mounting = false;
 
     const settling = () => drag.on || Math.abs(rot.x) + Math.abs(rot.y) + Math.abs(vel.x) + Math.abs(vel.y) > 0.0005;
     const tick = () => {
@@ -426,6 +516,9 @@ export default function Statue({
     if (!reduce) raf = requestAnimationFrame(tick);
 
     return () => {
+      offReady();
+      window.clearTimeout(slow);
+      poster.remove();
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
@@ -438,8 +531,9 @@ export default function Statue({
       delete root.dataset.statue;
       geo?.dispose();
       mat.dispose();
-      renderer.dispose();
-      renderer.domElement.remove();
+      gl.domElement.removeEventListener('webglcontextlost', showPoster);
+      gl.dispose();
+      gl.domElement.remove();
     };
   }, [src]);
 

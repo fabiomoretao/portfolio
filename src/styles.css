@@ -584,6 +584,20 @@ html[data-surface='paper'] .nav .star {
   height: 100% !important;
 }
 
+/* foto da estátua: entra no lugar do 3D sem WebGL, se o modelo falhar ou se a rede estiver lenta */
+.hero__statue-poster {
+  position: absolute;
+  max-width: none;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  pointer-events: none;
+}
+
+.hero__statue-poster.is-on {
+  opacity: 1;
+}
+
 
 
 

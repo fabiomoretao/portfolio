@@ -75,6 +75,7 @@ O `base` do Vite é relativo (`./`), então o mesmo build funciona no GitHub Pag
 | `src/App.tsx` | Páginas (início e `#/projetos`) e a coreografia de rolagem |
 | `src/styles.css` | Visual; as cores ficam em `:root` |
 | `src/lib/pen.ts` | Motor do bico de pena |
+| `src/lib/boot.ts` | Ligação com a tela de carregamento do `index.html` |
 | `src/components/Window.tsx` | Janela gótica traçada a compasso, com a gravura dentro |
 | `src/components/Plate.tsx` | Gravura de capa |
 | `src/components/Statue.tsx` | Busto 3D do hero (`public/veiled.json`) |
@@ -84,6 +85,12 @@ O `base` do Vite é relativo (`./`), então o mesmo build funciona no GitHub Pag
 | `public/shots/` | Telas dos projetos, mostradas na galeria |
 
 Para editar um texto ou trocar a gravura de um capítulo, basta mexer em `src/data.ts`.
+
+## Carregamento e celular
+
+- Uma tela de carregamento, escrita direto no `index.html`, aparece antes do JavaScript. Ela sai quando o app, as fontes, os traços do céu e o modelo 3D estão prontos, ou depois de 12 s no máximo.
+- No celular, a estátua usa menos pixels e desliga o antialias.
+- Se o aparelho não tiver WebGL, se o modelo falhar ou se a rede estiver lenta, entra uma foto da mesma estátua (`public/veiled-poster.webp`), na mesma posição.
 
 ## Acessibilidade
 

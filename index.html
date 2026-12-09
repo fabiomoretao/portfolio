@@ -1,14 +1,122 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="is-booting">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Fábio Moretão — desenvolvedor full-stack. Rastreamento, telemetria e sistemas que resolvem problemas reais." />
-    <meta name="theme-color" content="#070609" />
+    <meta name="theme-color" content="#121212" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preload" href="./veiled.json" as="fetch" crossorigin />
     <title>Fábio Moretão — Portfólio</title>
+    <style>
+      /* tela de carregamento: aparece antes do JavaScript e sai quando o primeiro quadro está pronto */
+      html.is-booting,
+      html.is-booting body {
+        overflow: hidden;
+      }
+      body {
+        margin: 0;
+        background: #121212;
+      }
+      #boot {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        display: grid;
+        place-items: center;
+        background: #121212;
+        color: #8d877e;
+        transition: opacity 0.8s ease, visibility 0.8s;
+      }
+      #boot.is-done {
+        opacity: 0;
+        visibility: hidden;
+      }
+      #boot .boot__in {
+        display: grid;
+        justify-items: center;
+        gap: 22px;
+      }
+      #boot svg {
+        width: 26px;
+        height: 26px;
+        fill: #b3061f;
+        animation: boot-star 2.4s cubic-bezier(0.6, 0, 0.2, 1) infinite;
+      }
+      #boot .boot__line {
+        width: 148px;
+        height: 1px;
+        background: rgba(239, 233, 220, 0.14);
+        overflow: hidden;
+      }
+      #boot .boot__line i {
+        display: block;
+        height: 100%;
+        background: #efe9dc;
+        transform: scaleX(0.04);
+        transform-origin: left;
+        transition: transform 0.5s ease;
+      }
+      #boot p {
+        margin: 0;
+        font: 500 10px/1 ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+      }
+      @keyframes boot-star {
+        0% { transform: rotate(0deg) scale(0.8); }
+        50% { transform: rotate(90deg) scale(1); }
+        100% { transform: rotate(180deg) scale(0.8); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot svg { animation: none; }
+      }
+    </style>
   </head>
   <body>
+    <div id="boot" role="status" aria-label="Carregando o site">
+      <div class="boot__in">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0Z" />
+        </svg>
+        <div class="boot__line"><i></i></div>
+        <p>Carregando</p>
+      </div>
+    </div>
+    <script>
+      // progresso: app (JS rodando), fontes, traços do céu e modelo da estátua (src/lib/boot.ts)
+      (function () {
+        var el = document.getElementById('boot');
+        var bar = el.querySelector('i');
+        var need = { app: 0, fonts: 0, sky: 0, statue: 0 };
+        var total = 4, count = 0, t0 = Date.now(), over = false, shown = false;
+        function finish() {
+          if (over) return;
+          over = true;
+          bar.style.transform = 'scaleX(1)';
+          var wait = Math.max(350, 600 - (Date.now() - t0));
+          setTimeout(function () {
+            el.classList.add('is-done');
+            document.documentElement.classList.remove('is-booting');
+            shown = true;
+            window.dispatchEvent(new Event('site:ready'));
+            setTimeout(function () { el.remove(); }, 900);
+          }, wait);
+        }
+        window.__boot = {
+          done: function (k) {
+            if (over || !(k in need) || need[k]) return;
+            need[k] = 1;
+            count++;
+            bar.style.transform = 'scaleX(' + Math.max(0.04, count / total) + ')';
+            if (count >= total) finish();
+          },
+          ready: function () { return shown; }
+        };
+        // rede muito lenta: o site entra mesmo assim (a estátua mostra a foto até o modelo chegar)
+        setTimeout(finish, 12000);
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -9,6 +9,7 @@ import Cursor from './components/Cursor';
 import Plate, { usePen, CHALK } from './components/Plate';
 import Torn from './components/Torn';
 import Window from './components/Window';
+import { bootDone, onSiteReady } from './lib/boot';
 import ProjectVisual from './components/ProjectVisual';
 import EchoText from './components/reactbits/EchoText/EchoText';
 import LightRays from './components/reactbits/LightRays/LightRays';
@@ -170,12 +171,19 @@ function Sky() {
     const intro = reduce
       ? null
       : gsap
-          .timeline({ delay: 0.5 })
+          .timeline({ delay: 0.5, paused: true })
           .fromTo(canvas, { opacity: 0.75 }, { opacity: 0.75, duration: 0 })
           .fromTo(ringParts, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 3.2, ease: 'power2.inOut', stagger: 0.25 }, 0.6)
           .to(proxy, { p: 1, duration: 3.6, ease: 'power1.inOut', onUpdate: () => canvas.pen?.set(proxy.p) }, 0)
           .to(canvas, { opacity: 0.2, duration: 1.8, ease: 'power2.inOut' }, 3.2);
     if (reduce) gsap.set(ringParts, { strokeDashoffset: 0 });
+    // a abertura começa quando a tela de carregamento sai; ela espera os traços do céu
+    const offIntro = onSiteReady(() => intro?.play());
+    const skyWait = window.setInterval(() => {
+      if (!(canvas.pen as { isReady?: boolean } | undefined)?.isReady) return;
+      window.clearInterval(skyWait);
+      bootDone('sky');
+    }, 100);
 
     // de tempos em tempos uma figura (um animal, um signo) acende em bordô e tremula como vela
     const order = FIGURES.map((_, i) => i).sort(() => Math.random() - 0.5);
@@ -254,6 +262,8 @@ function Sky() {
     io.observe(hero);
 
     return () => {
+      offIntro();
+      window.clearInterval(skyWait);
       intro?.kill();
       flares?.kill();
       gsap.killTweensOf(glint);
@@ -1271,6 +1281,8 @@ function useProjectsMotion() {
 }
 
 function ProjectsPage() {
+  // o apêndice não tem céu nem estátua: a tela de carregamento não espera por eles
+  useEffect(() => bootDone('sky', 'statue'), []);
   useProjectsMotion();
   useSurface();
   useNavAutoHide();
@@ -1348,5 +1360,9 @@ function ProjectsPage() {
 
 export default function App() {
   const route = useRoute();
+  useEffect(() => {
+    bootDone('app');
+    (document.fonts?.ready ?? Promise.resolve()).then(() => bootDone('fonts'));
+  }, []);
   return route === 'projetos' ? <ProjectsPage key="projetos" /> : <Home key="home" />;
 }
