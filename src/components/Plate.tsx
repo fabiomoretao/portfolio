@@ -25,34 +25,26 @@ export const CHALK = '#fbf6ec';
 type Props = {
   name: string;
   ar: number;
-  crop?: Crop;
-  className?: string;
-  tone?: 'light' | 'ink'; // traço claro sobre o escuro (capas) ou tinta sobre o papel
-  phases?: PenOptions['phases'];
-  art?: 'line' | 'invert'; // como termina na capa escura (ver data.ts)
+  art?: 'invert'; // como termina na capa escura (ver data.ts)
 };
 
-export default function Plate({ name, ar, crop = [0, 0, 1, 1], className = '', tone = 'light', phases, art }: Props) {
+// gravura de capa: traço claro sobre o escuro
+export default function Plate({ name, ar, art }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
   usePen(ref, {
     name,
     ar,
-    crop,
-    color: tone === 'light' ? CHALK : INK,
-    line: tone === 'light' ? 1 : 1.15,
-    hatchLine: tone === 'light' ? 0.6 : 0.75,
-    lineAlpha: tone === 'light' ? 0.95 : 0.92,
-    hatchAlpha: tone === 'light' ? 0.5 : 0.6,
+    color: CHALK,
+    line: 1,
+    hatchLine: 0.6,
+    lineAlpha: 0.95,
+    hatchAlpha: 0.5,
     gap: 6,
     streams: 6,
-    invert: art === 'invert',
-    art: art === 'line' ? `./plates/${name}-line.png` : '',
-    ...(phases ? { phases } : {})
+    invert: art === 'invert'
   });
-  const vw = (crop[2] - crop[0]) * 1000;
-  const vh = ((crop[3] - crop[1]) * 1000) / ar;
   return (
-    <figure className={`plate plate--${name}${art === 'invert' ? ' plate--invert' : ''} ${className}`} style={{ '--ar': vw / vh } as CSSProperties} aria-hidden="true">
+    <figure className={`plate plate--${name}${art === 'invert' ? ' plate--invert' : ''}`} style={{ '--ar': ar } as CSSProperties} aria-hidden="true">
       <canvas ref={ref} className="pen" />
     </figure>
   );

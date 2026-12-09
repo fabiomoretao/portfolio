@@ -71,7 +71,7 @@ const LINES = {
   frame: [outline(0), outline(D)]
 };
 
-type Props = { name: string; ar: number; crop: Crop; className?: string };
+type Props = { name: string; ar: number; crop: Crop };
 
 // recorte da gravura pela moldura interna, em px do canvas (que cobre a caixa da janela)
 function archClip(w: number) {
@@ -81,7 +81,7 @@ function archClip(w: number) {
   return p;
 }
 
-export default function Window({ name, ar, crop, className = '' }: Props) {
+export default function Window({ name, ar, crop }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
   usePen(ref, {
     name,
@@ -102,7 +102,7 @@ export default function Window({ name, ar, crop, className = '' }: Props) {
   const path = (d: string, cls: string) => <path key={d} className={cls} d={d} pathLength={1} />;
   const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(3)}%`;
   return (
-    <figure className={`window ${className}`} aria-hidden="true">
+    <figure className="window" aria-hidden="true">
       <svg viewBox={`0 0 ${f(VBW)} ${f(VBH)}`}>
         <g className="window__build" fill="none">
           {LINES.base.map(d => path(d, 'cl cl--base'))}

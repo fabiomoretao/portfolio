@@ -51,10 +51,9 @@ float snoise(vec3 v){
 // O material é 100% opaco, inclusive a base; na entrada a estátua sai do escuro.
 const BG = new THREE.Vector3(18 / 255, 18 / 255, 18 / 255); // #121212, já no espaço de saída (sRGB)
 
-function marble(fade: { value: THREE.Vector2 }, reveal: { value: number }) {
+function marble(reveal: { value: number }) {
   const mat = new THREE.MeshStandardMaterial({ color: 0xd4cfc8, roughness: 0.74, metalness: 0 });
   mat.onBeforeCompile = shader => {
-    shader.uniforms.uFade = fade;
     shader.uniforms.uReveal = reveal;
     shader.uniforms.uBg = { value: BG };
     shader.vertexShader = shader.vertexShader
@@ -67,7 +66,7 @@ function marble(fade: { value: THREE.Vector2 }, reveal: { value: number }) {
         vTone = 1.0 - 0.1 * mott - 0.06 * smoothstep(0.5, 1.0, speck);`
       );
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>\nvarying float vTone;\nuniform vec2 uFade;\nuniform float uReveal;\nuniform vec3 uBg;`)
+      .replace('#include <common>', `#include <common>\nvarying float vTone;\nuniform float uReveal;\nuniform vec3 uBg;`)
       .replace('#include <color_fragment>', `#include <color_fragment>\n        diffuseColor.rgb *= vTone;`)
       // depois da luz e da conversão de cor: na entrada, a estátua sai do escuro (sem transparência)
       .replace(
@@ -114,19 +113,7 @@ async function loadGltfJson(src: string): Promise<ArrayBuffer> {
   return out;
 }
 
-type LightReading = (azimuth: number, elevation: number) => void;
-
-export default function Statue({
-  className = '',
-  src = './veiled.json',
-  onLight
-}: {
-  className?: string;
-  src?: string;
-  onLight?: LightReading;
-}) {
-  const onLightRef = useRef<LightReading | undefined>(onLight);
-  onLightRef.current = onLight;
+export default function Statue({ className = '', src = './veiled.json' }: { className?: string; src?: string }) {
   const hostRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -218,7 +205,7 @@ export default function Statue({
     host.appendChild(renderer.domElement);
     renderer.domElement.addEventListener('webglcontextlost', showPoster);
 
-    // luz de chave fria vinda de cima, recorte violeta por trás, preenchimento quase nulo
+    // luz de chave fria vinda de cima, recortes por trás, preenchimento quase nulo
     scene.add(new THREE.HemisphereLight(0x8a8a8a, 0x020104, 0.1));
     const key = new THREE.DirectionalLight(0xfff6ee, 3.1);
     key.position.set(-3.5, 5, 3);
@@ -238,9 +225,8 @@ export default function Statue({
     under.position.set(0, -2.6, 1.6);
     scene.add(under);
 
-    const fade = { value: new THREE.Vector2(-99, -98) };
     const reveal = { value: 0 };
-    const mat = marble(fade, reveal);
+    const mat = marble(reveal);
 
 
     const loader = new GLTFLoader();
@@ -284,7 +270,6 @@ export default function Statue({
           }
         }
         if (hn) geo.translate(-hx / hn, 0, 0);
-        fade.value.set(-HEIGHT / 2 + HEIGHT * 0.04, -HEIGHT / 2 + HEIGHT * 0.3);
         fit();
         const mesh = new THREE.Mesh(geo, mat);
         pivot.add(mesh);
@@ -485,12 +470,6 @@ export default function Statue({
       lightTarget.set(lx * 7, -ly * 6 + 0.5, 3.4);
       key.position.lerp(lightTarget, follow ? 0.08 : 0.03);
       counter.position.set(-key.position.x, 0.6 - key.position.y * 0.35, -1.2);
-      if (onLightRef.current) {
-        const kp = key.position;
-        const az = (THREE.MathUtils.radToDeg(Math.atan2(kp.x, kp.z)) + 360) % 360;
-        const el = THREE.MathUtils.radToDeg(Math.atan2(kp.y, Math.hypot(kp.x, kp.z)));
-        onLightRef.current(az, el);
-      }
 
       gl.render(scene, camera);
     };

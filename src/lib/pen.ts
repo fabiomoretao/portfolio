@@ -28,7 +28,6 @@ export type PenOptions = {
   clip?: (w: number, h: number) => Path2D | null; // recorte em px do canvas (a janela gótica)
   invert?: boolean; // desenho de linha sobre o escuro: o papel vira a cor do fundo e a tinta vira traço claro
   paper?: string; // cor da página onde o desenho está: o branco da gravura vira essa cor (sem depender de blend)
-  art?: string; // imagem pronta para a revelação (ex.: a versão desenho de linha), no lugar da gravura
   bg?: string; // cor do fundo quando invert
 };
 
@@ -92,7 +91,7 @@ export class Pen {
   private o: Required<Omit<PenOptions, 'clip' | 'crop'>> & Pick<PenOptions, 'clip'> & { crop: Crop };
   private H: number;
   private img: HTMLImageElement | null = null;
-  private art: CanvasImageSource | null = null; // a gravura como será revelada (linha, invertida ou no papel)
+  private art: CanvasImageSource | null = null; // a gravura como será revelada (invertida ou no papel)
   private streams: Stream[] = [];
   private hatch: Float32Array = new Float32Array(0);
   private hatchCount = 0;
@@ -120,7 +119,6 @@ export class Pen {
       file: '',
       invert: false,
       paper: '',
-      art: '',
       bg: '#121212',
       crop: [0, 0, 1, 1],
       fit: 'meet',
@@ -165,19 +163,12 @@ export class Pen {
     const img = new Image();
     img.decoding = 'async';
     img.src = `./plates/${this.o.name}.jpg`;
-    const ready: HTMLImageElement | null = this.o.art ? new Image() : null;
-    if (ready) {
-      ready.decoding = 'async';
-      ready.src = this.o.art;
-    }
     const [data] = await Promise.all([
       fetch(`./plates/${this.o.file || this.o.name + '.pen.json'}`).then(r => r.json() as Promise<{ c: number[][] }>),
-      img.decode().catch(() => undefined),
-      ready?.decode().catch(() => undefined)
+      img.decode().catch(() => undefined)
     ]);
     this.img = img;
-    if (ready?.naturalWidth) this.art = ready;
-    else if (this.o.invert && img.naturalWidth) this.art = this.inverted(img);
+    if (this.o.invert && img.naturalWidth) this.art = this.inverted(img);
     else if (this.o.paper && img.naturalWidth) this.art = this.onPaper(img, this.o.paper);
     this.prepareLines(data.c);
     this.ready = true;

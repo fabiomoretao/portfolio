@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
@@ -47,7 +47,7 @@ function Nav() {
 }
 
 /**
- * O céu do norte de Dürer (1515) atrás do Davi.
+ * O céu do norte de Dürer (1515) atrás da estátua.
  * Na abertura a caneta traça o mapa; depois ele se apaga quase todo no escuro
  * e só aparece nítido onde a luz do cursor passa (no celular, uma luz passeia sozinha).
  */
@@ -140,7 +140,7 @@ function Sky() {
       })
       .catch(() => {});
 
-    // o céu gira devagar em volta do polo (que fica no rosto do Davi)
+    // o céu gira devagar em volta do polo (que fica no rosto da estátua)
     const SPEED = 0.7; // graus por segundo
     let ang = 0;
     let px = -9999;
@@ -561,7 +561,7 @@ function ProjectsBody({ c }: { c: Chapter }) {
 }
 
 // Contato: não é mais um capítulo com página; é o fim do livro, uma prancha escura
-// com o contato à esquerda e a catedral desenhada à direita (revelada pelo último rasgo)
+// com o contato à esquerda e a catedral desenhada à direita
 function EndCard({ c }: { c: (typeof chapters)[number] }) {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
@@ -637,7 +637,6 @@ function CaseCard({ p, n }: { p: Project; n: number }) {
             <div>
               <p className="case__kind">{p.kind}</p>
               <h3>{p.name}</h3>
-              {p.team && <p className="case__team">{p.team}</p>}
             </div>
           </header>
 
@@ -654,7 +653,7 @@ function CaseCard({ p, n }: { p: Project; n: number }) {
               {p.note && <p className="case__note">{p.note}</p>}
             </div>
             <figure className="case__fig">
-              <ProjectVisual type={p.visual} />
+              <ProjectVisual id={p.id} />
             </figure>
           </div>
 
@@ -686,11 +685,11 @@ function Prologue({ children }: { children: ReactNode }) {
 }
 
 // A história: cada capítulo é uma capa escura presa por baixo e uma página de pergaminho por cima.
-// A página anterior se rasga e revela a capa; depois a página do capítulo sobe e a cobre.
+// A página anterior sobe e revela a capa; depois a página do capítulo sobe e a cobre.
 function Chapters() {
   return (
     <div className="story" id="projetos">
-      {chapters.map((c, i) => c.kind === 'contact' ? <EndCard key={c.id} c={c} /> : (
+      {chapters.map(c => c.kind === 'contact' ? <EndCard key={c.id} c={c} /> : (
         <section key={c.id} className="chapter" data-id={c.id} data-chapter={c.n}>
           <div className="cover-wrap">
             {/* âncora no ponto em que a capa já está toda à mostra */}
@@ -978,7 +977,7 @@ function useStory() {
         .to('.hero__type', { yPercent: -38, duration: 1 }, 0);
 
       /* CAPAS: a capa fica parada (sticky) por baixo das páginas de pergaminho.
-         Fases da rolagem presa: a página anterior se rasga e revela (0–0,38),
+         Fases da rolagem presa: a página anterior sobe e revela a capa (0–0,38),
          a capa fica sozinha (0,38–0,62) e a página do capítulo sobe e a cobre (0,62–1).
          A gravura é desenhada a bico de pena enquanto aparece (ver lib/pen.ts). */
       gsap.utils.toArray<HTMLElement>('.cover-wrap:not(.cover-wrap--end)').forEach(wrap => {
@@ -994,12 +993,13 @@ function useStory() {
           .fromTo(title, { yPercent: 70, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, ease: 'power3.out', duration: 0.2 }, 0.12)
           .fromTo(kicker, { autoAlpha: 0, x: -16 }, { autoAlpha: 1, x: 0, duration: 0.14 }, 0.2)
           .fromTo(num, { autoAlpha: 0, yPercent: 16 }, { autoAlpha: 1, yPercent: 0, duration: 0.16 }, 0.24)
+          // a legenda da gravura (.f) entra quando o desenho termina
           .fromTo(art.querySelectorAll('.f'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.1 }, 0.34)
           .to(art, { scale: 0.96, yPercent: -3, duration: 0.5 }, 0.5)
           .fromTo(shade, { opacity: 0 }, { opacity: 0.6, duration: 0.38 }, 0.62);
       });
 
-      /* FIM (contato): enquanto o último rasgo abre, a catedral é desenhada e o contato entra */
+      /* FIM (contato): enquanto a última página sobe, a catedral é desenhada e o contato entra */
       gsap.utils.toArray<HTMLElement>('.cover-wrap--end').forEach(wrap => {
         const art = wrap.querySelector<HTMLElement>('.cover__art')!;
         gsap
@@ -1065,14 +1065,6 @@ function useStory() {
         });
       }
 
-      // fragmento da gravura no contato: desenhado ao entrar e flutuando devagar
-      gsap.utils.toArray<HTMLElement>('.frag').forEach(frag => {
-        const host = frag.parentElement!;
-        gsap
-          .timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: frag, start: 'top 88%', end: 'top 25%', scrub: 0.6 } })
-          .to(penProxy(frag), { p: 1, duration: 1 }, 0);
-        gsap.fromTo(frag, { yPercent: 8 }, { yPercent: -8, ease: 'none', scrollTrigger: { trigger: host, start: 'top bottom', end: 'bottom top', scrub: true } });
-      });
 
       // conteúdo entra no ritmo da rolagem (sem desfoque, para ficar leve)
       gsap.utils.toArray<HTMLElement>('.reveal').forEach(el => {

@@ -5,15 +5,10 @@ export const profile = {
   lastName: 'Moretão',
   fullName: 'Fábio José Moretão de Souza',
   role: 'Desenvolvedor Full-Stack',
-  position: 'Estágio em P&D de Telemetria — Software',
-  company: 'Chiptronic Tecnologia Automotiva',
   email: 'fabiojosemoretaodesouza@gmail.com',
   github: 'https://github.com/fabiomoretao',
   linkedin: 'https://www.linkedin.com/in/fabiomoretao',
-  education: 'Análise e Desenvolvimento de Sistemas — FATEC Ourinhos',
-  location: 'Timburi, SP',
-  seeking: 'Desenvolvedor full-stack júnior ou pleno, ou desenvolvimento em geral',
-  workModel: 'Remoto ou híbrido'
+  location: 'Timburi, SP'
 };
 
 // a stack, agrupada para quem lê com pressa
@@ -23,21 +18,6 @@ export const stackGroups: { label: string; items: string[] }[] = [
   { label: 'Dados', items: ['PostgreSQL', 'MySQL', 'MikroORM', 'Supabase'] },
   { label: 'Ferramentas', items: ['Git', 'Docker', 'Vercel'] },
   { label: 'Qualidade', items: ['Vitest', 'Playwright', 'Testing Library'] }
-];
-
-export const stack = [
-  'React',
-  'Next.js',
-  'Node.js',
-  'TypeScript',
-  'PostgreSQL',
-  'MySQL',
-  'Express',
-  'Supabase',
-  'AWS',
-  'Vite',
-  'Zod',
-  'Vitest'
 ];
 
 export const path = [
@@ -67,8 +47,6 @@ export const path = [
   }
 ];
 
-export type Visual = 'haversine' | 'transport' | 'workflow' | 'tenants' | 'stepper' | 'stock' | 'portal';
-
 export type Project = {
   id: string;
   name: string;
@@ -76,8 +54,6 @@ export type Project = {
   problem: string;
   approach: string[];
   stack: string[];
-  visual: Visual;
-  team?: string;
   links?: { label: string; href: string }[];
   note?: string;
 };
@@ -96,7 +72,6 @@ export const projects: Project[] = [
       'Documentação de requisitos, arquitetura, banco de dados, design system e desenvolvimento.'
     ],
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind 4', 'Supabase', 'GSAP', 'Three.js', 'Playwright'],
-    visual: 'portal',
     links: [{ label: 'Ver online', href: 'https://timburiturismo-dev.vercel.app/' }]
   },
   {
@@ -111,7 +86,6 @@ export const projects: Project[] = [
       'Planos Solo e Equipe, com o limite de acessos garantido pela API, não só pela interface.'
     ],
     stack: ['React 19', 'Express 5', 'Kysely', 'TanStack Query', 'Zod', 'React Bits'],
-    visual: 'workflow',
     links: [{ label: 'Repositório', href: 'https://github.com/fabiomoretao/bancada-saas' }]
   },
   {
@@ -125,8 +99,7 @@ export const projects: Project[] = [
       'Toda chamada passa por um cliente HTTP central, consumindo apenas endpoints documentados.',
       'Formulários com React Hook Form e Zod, testes com Vitest e Testing Library.'
     ],
-    stack: ['Next.js 15', 'TypeScript', 'Tailwind 4', 'HeroUI', 'Zod', 'Vitest'],
-    visual: 'tenants'
+    stack: ['Next.js 15', 'TypeScript', 'Tailwind 4', 'HeroUI', 'Zod', 'Vitest']
   },
   {
     id: 'encontros',
@@ -140,27 +113,9 @@ export const projects: Project[] = [
       'Leitura em blocos e ordenação externa (lotes de 100 mil registros em disco) quando a entrada vem fora de ordem.'
     ],
     stack: ['JavaScript', 'Node.js 22', 'Zero dependências'],
-    visual: 'haversine',
     note: '7 datasets processados · os 2 com gabarito batem campo a campo, distâncias incluídas'
   }
 ];
-
-// O site está sempre em construção: atualize a cada publicação.
-export const site = {
-  build: 20,
-  updated: '2026-12-07',
-  changelog: [
-    { date: '07 dez 2026', text: 'Paleta grafite e carmim, e nova transição do hero' },
-    { date: '07 dez 2026', text: 'Transições refinadas e um hero mais limpo' },
-    { date: '07 dez 2026', text: 'A trajetória virou uma história em cinco capítulos' },
-    { date: '07 dez 2026', text: 'Transição do hero e seções que se constroem na tela' },
-    { date: '07 dez 2026', text: 'Davi em 3D: arraste para girar 360°' },
-    { date: '07 dez 2026', text: 'A luz da estátua segue o cursor' },
-    { date: '07 dez 2026', text: 'Tipografia nova: Gloock, Cormorant Garamond e Helvetica' },
-    { date: '07 dez 2026', text: 'Linha do tempo também na vertical, no celular' },
-    { date: '06 dez 2026', text: 'Primeira versão no ar' }
-  ]
-};
 
 // A história em capítulos. Cada capítulo aponta para os projetos (por id) que o ilustram.
 export type Chapter = {
@@ -170,15 +125,12 @@ export type Chapter = {
   title: string;
   kicker: string;
   lead: string;
-  /** gravura da capa: arquivo em public/plates, proporção largura/altura e legenda de museu */
-  /** detalhe da gravura desenhado na janela gótica do capítulo (fração da prancha) */
   /**
-   * Como a gravura termina na capa escura:
-   *   (nada)   → a impressão, sob luz baixa
-   *   'invert' → desenho de linha invertido: o papel some no preto do site (a catedral)
-   *   'line'   → versão desenho de linha gerada da gravura (testada e descartada nas gravuras com hachura)
+   * Gravura da capa: arquivo em public/plates, proporção largura/altura e legenda de museu.
+   * art 'invert': desenho de linha invertido, o papel some no preto do site (a catedral);
+   * sem art, a impressão aparece sob luz baixa.
    */
-  plate: { name: string; ar: number; fig: string; work: string; author: string; date: string; frag: [number, number, number, number]; art?: 'line' | 'invert' };
+  plate: { name: string; ar: number; fig: string; work: string; author: string; date: string; art?: 'invert' };
   /** gravura desenhada na janela gótica, ao lado do texto de abertura (outra obra, para não repetir a capa) */
   win?: { name: string; ar: number; crop: [number, number, number, number]; work: string; author: string; date: string };
   projects: string[];
@@ -192,7 +144,7 @@ export const chapters: Chapter[] = [
     title: 'Sobre mim',
     kicker: 'Trajetória e stack',
     lead: 'Sou desenvolvedor full-stack e trabalho no time de P&D da Chiptronic, numa plataforma de telemetria veicular que processa dados de frotas em grande volume. Antes disso, fui estagiário de suporte de TI na Prefeitura de Timburi.',
-    plate: { name: 'melencolia', ar: 1398 / 1800, frag: [0.52, 0, 1, 0.62], fig: '02', work: 'Melencolia I', author: 'Albrecht Dürer', date: '1514' },
+    plate: { name: 'melencolia', ar: 1398 / 1800, fig: '02', work: 'Melencolia I', author: 'Albrecht Dürer', date: '1514' },
     win: { name: 'faust', ar: 1129 / 1500, crop: [0.04, 0.02, 0.86, 0.88], work: 'Fausto', author: 'Rembrandt', date: 'c. 1652' },
     projects: []
   },
@@ -203,7 +155,7 @@ export const chapters: Chapter[] = [
     title: 'Projetos',
     kicker: 'Três em destaque',
     lead: 'Três projetos escolhidos para mostrar como trabalho: um portal público com área de parceiros e dois SaaS desenvolvidos em equipe.',
-    plate: { name: 'ramelli', ar: 1241 / 1800, frag: [0.05, 0.2, 0.62, 0.9], fig: '03', work: 'A roda de livros', author: 'Agostino Ramelli', date: '1588' },
+    plate: { name: 'ramelli', ar: 1241 / 1800, fig: '03', work: 'A roda de livros', author: 'Agostino Ramelli', date: '1588' },
     win: { name: 'agricola', ar: 944 / 1500, crop: [0, 0, 1, 1], work: 'De re metallica', author: 'Georgius Agricola', date: '1556' },
     projects: ['timburi', 'bancada', 'mindflow']
   },
@@ -214,7 +166,7 @@ export const chapters: Chapter[] = [
     title: 'Contato',
     kicker: 'Vamos conversar',
     lead: 'Para falar comigo, escreva por e-mail ou pelo LinkedIn.',
-    plate: { name: 'catedral', art: 'invert', ar: 835 / 1500, frag: [0.3, 0.05, 1, 0.75], fig: '04', work: 'Corte da catedral de Paris', author: 'E. Viollet-le-Duc', date: '1856' },
+    plate: { name: 'catedral', art: 'invert', ar: 835 / 1500, fig: '04', work: 'Corte da catedral de Paris', author: 'E. Viollet-le-Duc', date: '1856' },
     projects: []
   }
 ];
