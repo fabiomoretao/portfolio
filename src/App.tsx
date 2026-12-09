@@ -702,7 +702,14 @@ function Chapters() {
             <div className="wrap">
               <div className="chapter__intro">
                 <p className="chapter__lead reveal"><span className="chapter__cap">{c.lead.charAt(0)}</span>{c.lead.slice(1)}</p>
-                {c.win && <Window name={c.win.name} ar={c.win.ar} crop={c.win.crop} />}
+                {c.win && (
+                  <figure className="chapter__fig">
+                    <Window name={c.win.name} ar={c.win.ar} crop={c.win.crop} />
+                    <figcaption>
+                      {c.win.author}, <em>{c.win.work}</em>, {c.win.date}
+                    </figcaption>
+                  </figure>
+                )}
               </div>
               {c.kind === 'about' && <AboutBody />}
               {c.kind === 'projects' && <ProjectsBody c={c} />}
@@ -995,15 +1002,17 @@ function useStory() {
           ? { trigger: page, start: 'top 80%', end: 'top 2%', scrub: 0.6 }
           : // nos capítulos, o desenho termina antes da janela chegar ao alto da tela (quando se lê a abertura)
             { trigger: win, start: 'top 92%', end: 'top 32%', scrub: 0.6 };
-        gsap
-          .timeline({ defaults: { ease: 'none' }, scrollTrigger: st })
-          .fromTo(q('.cl--base'), { strokeDashoffset: 1 }, { ...draw, duration: 0.16, stagger: 0.05 }, 0)
+        const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: st });
+        tl.fromTo(q('.cl--base'), { strokeDashoffset: 1 }, { ...draw, duration: 0.16, stagger: 0.05 }, 0)
           .fromTo(q('.cl--center'), { strokeDashoffset: 1 }, { ...draw, duration: 0.08, stagger: 0.04 }, 0.1)
           .fromTo(q('.cl--arm'), { strokeDashoffset: 1 }, { ...draw, duration: 0.1, stagger: 0.05 }, 0.16)
           .fromTo(q('.cl--arc'), { strokeDashoffset: 1 }, { ...draw, duration: 0.18, stagger: 0.06 }, 0.22)
           .fromTo(q('.cl--frame'), { strokeDashoffset: 1 }, { ...draw, duration: 0.2, stagger: 0.06 }, 0.36)
           .to(penProxy(win), { p: 1, duration: 0.55 }, 0.45)
           .to(q('.window__build'), { opacity: 0.5, duration: 0.15 }, 0.85);
+        // a legenda (nome da gravura) entra quando o desenho termina
+        const cap = win.parentElement?.querySelector('figcaption');
+        if (cap) tl.fromTo(cap, { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.12 }, 0.86);
       });
 
       // gravuras dos projetos: desenhadas a bico de pena enquanto o case sobe

@@ -204,7 +204,7 @@ export const chapters: Chapter[] = [
     kicker: 'Três em destaque',
     lead: 'Três projetos escolhidos para mostrar como trabalho: um portal público com área de parceiros e dois SaaS desenvolvidos em equipe.',
     plate: { name: 'ramelli', ar: 1241 / 1800, frag: [0.05, 0.2, 0.62, 0.9], fig: '03', work: 'A roda de livros', author: 'Agostino Ramelli', date: '1588' },
-    win: { name: 'agricola', ar: 944 / 1500, crop: [0, 0, 1, 1], work: 'Bomba de corrente, De re metallica', author: 'Georgius Agricola', date: '1556' },
+    win: { name: 'agricola', ar: 944 / 1500, crop: [0, 0, 1, 1], work: 'De re metallica', author: 'Georgius Agricola', date: '1556' },
     projects: ['timburi', 'bancada', 'mindflow']
   },
   {

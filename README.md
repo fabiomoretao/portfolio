@@ -1,41 +1,116 @@
-# Portfólio — Fábio Moretão
+# Fábio Moretão · Portfólio
 
-Site pessoal em forma de livro antigo: um hero com um busto em mármore renderizado em Three.js sob o céu do norte de Dürer, capítulos com capas escuras e páginas de pergaminho, e gravuras de domínio público desenhadas a bico de pena conforme a rolagem.
+**Site:** https://fabiomoretao.github.io/portfolio/
 
-**Stack:** React 19 · TypeScript · Vite · GSAP (ScrollTrigger) · Lenis · Three.js · [React Bits](https://reactbits.dev)
+Portfólio de desenvolvedor full-stack montado como um livro antigo. Cada seção é um capítulo com capa escura e páginas de pergaminho, e as gravuras de domínio público vão sendo desenhadas a bico de pena conforme a rolagem.
 
-## Rodar
+![Hero: busto de mulher velada em 3D sobre o céu do norte de Dürer](docs/hero.jpg)
+
+## O que tem no site
+
+- **Hero em 3D:** um busto de mármore (escaneamento real) renderizado em Three.js, com o céu do norte de Dürer ao fundo. Ao rolar, uma luz cor de papel cresce a partir do cursor e abre a primeira página.
+- **Capítulos como um livro:** Sobre mim, Projetos e Contato. Cada um tem uma capa escura com uma gravura e uma janela gótica traçada a compasso, com outra gravura desenhada dentro.
+- **Gravuras desenhadas a bico de pena:** contornos, hachuras e por fim a impressão, tudo sincronizado com a rolagem.
+- **Projetos:** três em destaque na página inicial e todos na página `#/projetos`. Cada projeto traz o problema, como foi resolvido e a stack. As telas abrem numa galeria circular, com uma gravura pintada ao fundo.
+
+![Abertura do capítulo I: a janela gótica com o Fausto de Rembrandt](docs/capitulo.jpg)
+
+## Projetos apresentados
+
+| Projeto | O que é | Stack |
+| --- | --- | --- |
+| Turismo Timburi | Portal oficial de turismo de Timburi (SP), com área de parceiros | Next.js 16, React 19, Supabase, Playwright |
+| Bancada | SaaS para oficinas de reparo de instrumentos (trabalho de graduação) | React 19, Express 5, Kysely, Zod |
+| MindFlow | SaaS multi-tenant para clínicas de saúde mental | Next.js 15, Tailwind 4, HeroUI, Vitest |
+| Detecção de Encontros | Algoritmo que acha pares a menos de 20 m no mesmo instante em grandes arquivos de geolocalização | Node.js 22, zero dependências |
+
+## Stack do site
+
+| Camada | Ferramentas |
+| --- | --- |
+| Base | React 19, TypeScript, Vite |
+| Rolagem e animação | GSAP com ScrollTrigger, Lenis |
+| 3D | Three.js |
+| Componentes | [React Bits](https://reactbits.dev): CircularGallery, ClickSpark, EchoText, LightRays, ScrollReveal e SpotlightCard |
+| Publicação | GitHub Pages, via GitHub Actions |
+
+## Como funciona o bico de pena
+
+O desenho das gravuras não é vídeo nem SVG pronto. O motor fica em `src/lib/pen.ts` e trabalha em três fases sobre um `<canvas>`:
+
+1. **Contornos:** linhas extraídas da gravura (detector de bordas de Canny) e gravadas em `public/plates/*.pen.json`. Primeiro entram as linhas longas, que dão as formas, depois as curtas.
+2. **Hachuras:** traços paralelos gerados no navegador a partir dos tons da imagem.
+3. **Impressão:** a gravura original aparece por baixo dos traços e completa o desenho.
+
+A rolagem (`ScrollTrigger`) controla o progresso de 0 a 1. Cada gravura pode ter três arquivos de traços:
+
+| Arquivo | Uso |
+| --- | --- |
+| `nome.pen.json` | Gravura inteira (capas e apêndice) |
+| `nome.w.pen.json` | Recorte dentro de uma janela gótica |
+| `nome.f.pen.json` / `nome.bg.pen.json` | Pranchas dos projetos e fundo da galeria |
+
+Algumas gravuras têm um trecho em carmim, como a rubrica de um livro antigo, já pintado no `.jpg`.
+
+![Apêndice com todos os projetos](docs/projetos.jpg)
+
+## Rodar localmente
+
+Requer Node.js 22.
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # gera dist/ (base relativa: funciona na Vercel, Netlify ou GitHub Pages)
+npm run dev       # http://localhost:5173
+npm run build     # gera dist/
+npm run preview   # serve o build
 ```
+
+O `base` do Vite é relativo (`./`), então o mesmo build funciona no GitHub Pages, na Vercel ou em qualquer subcaminho.
 
 ## Estrutura
 
 | Onde | O quê |
 | --- | --- |
-| `src/data.ts` | Todos os textos: perfil, trajetória, stack, projetos e capítulos |
-| `src/App.tsx` | Páginas e animações de rolagem (início e `#/projetos`, com todos os projetos) |
-| `src/styles.css` | Visual (cores no topo, em `:root`) |
-| `src/components/Statue.tsx` | Busto 3D do hero (`public/veiled.json`, glTF) |
-| `src/components/ProjectVisual.tsx` | Pranchas dos projetos e a galeria de telas |
-| `src/lib/pen.ts` | Motor do "bico de pena": desenha contornos e hachuras de uma gravura a partir de `*.pen.json` |
-| `public/plates/` | Gravuras e os traços pré-calculados de cada uma |
-| `public/shots/` | Telas dos projetos (galeria) |
+| `src/data.ts` | Todos os textos: perfil, trajetória, stack, projetos, capítulos e gravuras de cada capítulo |
+| `src/App.tsx` | Páginas (início e `#/projetos`) e a coreografia de rolagem |
+| `src/styles.css` | Visual; as cores ficam em `:root` |
+| `src/lib/pen.ts` | Motor do bico de pena |
+| `src/components/Window.tsx` | Janela gótica traçada a compasso, com a gravura dentro |
+| `src/components/Plate.tsx` | Gravura de capa |
+| `src/components/Statue.tsx` | Busto 3D do hero (`public/veiled.json`) |
+| `src/components/ProjectVisual.tsx` | Pranchas dos projetos e galeria de telas |
+| `src/components/reactbits/` | Componentes do React Bits |
+| `public/plates/` | Gravuras e seus traços pré-calculados |
+| `public/shots/` | Telas dos projetos, mostradas na galeria |
 
-## React Bits
+Para editar um texto ou trocar a gravura de um capítulo, basta mexer em `src/data.ts`.
 
-Em `src/components/reactbits/` (TS + CSS, do repositório oficial; licença em `LICENSE.md`):
-CircularGallery (galeria de telas), EchoText (sobrenome), LightRays (luz do hero), ScrollReveal (resumo), SpotlightCard (cards dos projetos) e ClickSpark (faíscas no clique).
+## Acessibilidade
+
+Com "reduzir movimento" ativado no sistema, as gravuras já aparecem desenhadas e as animações de rolagem são simplificadas.
+
+## Publicação
+
+Cada push na `main` roda o workflow `.github/workflows/deploy.yml`, que faz o build e publica em https://fabiomoretao.github.io/portfolio/. Em **Settings → Pages**, a fonte precisa estar como **GitHub Actions**.
 
 ## Créditos das imagens
 
-Gravuras em domínio público: Albrecht Dürer (*Melencolia I*, *O desenhista e o alaúde*, céu do norte), Agostino Ramelli (*A roda de livros*), Rembrandt (*Fausto*, National Gallery of Art, CC0), Georgius Agricola (bomba de corrente, *De re metallica*), E. Viollet-le-Duc (corte da catedral de Paris), Matthäus Merian (vista de Unna), Jost Amman (*O relojoeiro*) e G. B. Piranesi (aquedutos Giulia, Tepula e Marcia). *Musei Wormiani Historia* (1655): Wellcome Collection, CC BY 4.0. Busto de mulher velada, atribuído a Raffaelle Monti: escaneamento do Scan the World.
+| Gravura | Onde aparece | Licença |
+| --- | --- | --- |
+| Albrecht Dürer, céu do norte, 1515 | Hero | Domínio público |
+| Albrecht Dürer, *O desenhista e o alaúde*, 1525 | Resumo | Domínio público |
+| Albrecht Dürer, *Melencolia I*, 1514 | Capa do capítulo I | Domínio público |
+| Rembrandt, *Fausto*, c. 1652 | Janela do capítulo I | CC0, National Gallery of Art |
+| Agostino Ramelli, *A roda de livros*, 1588 | Capa do capítulo II | Domínio público |
+| Georgius Agricola, *De re metallica*, 1556 | Janela do capítulo II | Domínio público |
+| E. Viollet-le-Duc, corte da catedral de Paris, 1856 | Contato | Domínio público |
+| Matthäus Merian, vista de Unna | Galeria do Turismo Timburi | Domínio público |
+| Jost Amman, *O relojoeiro* | Galeria do Bancada | Domínio público |
+| G. B. Piranesi, aquedutos Giulia, Tepula e Marcia, 1756 | Prancha do MindFlow | Domínio público |
+| *Musei Wormiani Historia*, 1655 | Apêndice | CC BY 4.0, Wellcome Collection |
 
-## Deploy
+Busto de mulher velada, atribuído a Raffaelle Monti: escaneamento 3D do Scan the World.
 
-O site é publicado no GitHub Pages pelo workflow `.github/workflows/deploy.yml`, a cada push na `main`: https://fabiomoretao.github.io/portfolio/
+## Licença
 
-Na primeira vez, em **Settings → Pages**, a fonte deve ser **GitHub Actions**.
+O código do site é de Fábio Moretão. Os componentes em `src/components/reactbits/` seguem a licença do React Bits (MIT com Commons Clause, em `LICENSE.md` na mesma pasta), que proíbe vender ou redistribuir os componentes isoladamente.

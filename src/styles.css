@@ -2255,7 +2255,19 @@ html.has-cursor .hall button {
   width: min(100%, 360px);
 }
 
-.summary__fig figcaption {
+/* legenda da gravura sob a janela (resumo e aberturas dos capítulos) */
+.chapter__fig {
+  justify-self: end;
+  width: min(100%, 440px);
+  margin: 0;
+}
+
+.chapter__fig .window {
+  width: 100%;
+}
+
+.summary__fig figcaption,
+.chapter__fig figcaption {
   margin-top: 14px;
   color: var(--muted);
   font: 500 10px/1.5 var(--mono);
@@ -2264,7 +2276,8 @@ html.has-cursor .hall button {
   text-transform: uppercase;
 }
 
-.summary__fig figcaption em {
+.summary__fig figcaption em,
+.chapter__fig figcaption em {
   font: italic 500 14px/1 var(--serif);
   letter-spacing: 0;
   text-transform: none;
@@ -2593,9 +2606,14 @@ html.has-cursor .hall button {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .window {
+  .window,
+  .chapter__fig {
     justify-self: center;
     width: min(76vw, 360px);
+  }
+
+  .chapter__fig .window {
+    width: 100%;
   }
 
   .work__list {
@@ -2780,7 +2798,8 @@ html.has-cursor .hall button {
 .pp-cap {
   position: absolute;
   right: 5vw;
-  bottom: 28px;
+  /* acima da borda rasgada do papel (72px) */
+  bottom: 96px;
   z-index: 2;
   margin: 0;
   color: var(--muted);
