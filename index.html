@@ -9,6 +9,20 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="preload" href="./veiled.json" as="fetch" crossorigin />
     <title>Portfólio Fábio Moretão</title>
+    <script>
+      // idioma do site: o primeiro idioma do navegador (português → pt, qualquer outro → en);
+      // ?lang=pt ou ?lang=en na URL escolhe à mão. src/i18n.ts lê o <html lang> marcado aqui
+      (function () {
+        var q = (location.search.match(/[?&]lang=(pt|en)\b/) || [])[1];
+        var nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'pt';
+        var en = q ? q === 'en' : !/^pt\b/i.test(nav);
+        document.documentElement.lang = en ? 'en' : 'pt-BR';
+        if (!en) return;
+        document.title = 'Fábio Moretão Portfolio';
+        var d = document.querySelector('meta[name="description"]');
+        if (d) d.setAttribute('content', 'Fábio Moretão, full-stack developer. Tracking, telemetry and systems that solve real problems.');
+      })();
+    </script>
     <style>
       /* tela de carregamento: aparece antes do JavaScript e sai quando o primeiro quadro está pronto */
       html.is-booting,
@@ -88,6 +102,10 @@
       // progresso: app (JS rodando), fontes, traços do céu e modelo da estátua (src/lib/boot.ts)
       (function () {
         var el = document.getElementById('boot');
+        if (document.documentElement.lang === 'en') {
+          el.setAttribute('aria-label', 'Loading the site');
+          el.querySelector('p').textContent = 'Loading';
+        }
         var bar = el.querySelector('i');
         var need = { app: 0, fonts: 0, sky: 0, statue: 0 };
         var total = 4, count = 0, t0 = Date.now(), over = false, shown = false;

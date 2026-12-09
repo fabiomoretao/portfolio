@@ -71,7 +71,8 @@ O `base` do Vite é relativo (`./`), então o mesmo build funciona no GitHub Pag
 
 | Onde | O quê |
 | --- | --- |
-| `src/data.ts` | Todos os textos: perfil, trajetória, stack, projetos, capítulos e gravuras de cada capítulo |
+| `src/data.ts` | Todos os textos, em português e inglês: perfil, trajetória, stack, projetos, capítulos e gravuras de cada capítulo |
+| `src/i18n.ts` | Idioma do site e a função `tr('português', 'english')` |
 | `src/App.tsx` | Páginas (início e `#/projetos`) e a coreografia de rolagem |
 | `src/styles.css` | Visual; as cores ficam em `:root` |
 | `src/lib/pen.ts` | Motor do bico de pena |
@@ -85,6 +86,12 @@ O `base` do Vite é relativo (`./`), então o mesmo build funciona no GitHub Pag
 | `public/shots/` | Telas dos projetos, mostradas na galeria |
 
 Para editar um texto ou trocar a gravura de um capítulo, basta mexer em `src/data.ts`.
+
+## Idiomas
+
+O site tem versão em português e em inglês. O idioma vem do navegador: se o primeiro idioma dele for português, o site abre em português; qualquer outro abre em inglês. Para escolher à mão, use `?lang=pt` ou `?lang=en` no endereço (por exemplo, `https://fabiomoretao.github.io/portfolio/?lang=en`).
+
+Cada texto fica ao lado da tradução, com `tr('português', 'english')`. As telas e os vídeos dos projetos continuam em português, porque mostram os sistemas como eles são.
 
 ## Carregamento e celular
 

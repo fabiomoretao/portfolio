@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type HTMLAttributes } from 'react';
 import './CircularGallery.css';
+import { tr } from '../../../i18n';
 
 export type GalleryItem = {
   image: string;
@@ -1193,7 +1194,7 @@ const CircularGallery = ({
       style={{ color: textColor, ...style }}
       role="region"
       aria-roledescription="carousel"
-      aria-label="Image gallery"
+      aria-label={tr('Galeria de imagens', 'Image gallery')}
       {...rest}
     >
       <canvas ref={canvasRef} className={CLASSES.canvas} aria-hidden="true" />
@@ -1207,7 +1208,7 @@ const CircularGallery = ({
         data-gallery-close=""
         data-visible={open ? '' : undefined}
         tabIndex={open ? 0 : -1}
-        aria-label="Close"
+        aria-label={tr('Fechar', 'Close')}
         onClick={() => engineRef.current?.close()}
       >
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">

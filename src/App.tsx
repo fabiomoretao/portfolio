@@ -18,6 +18,7 @@ import SpotlightCard from './components/reactbits/SpotlightCard/SpotlightCard';
 import ClickSpark from './components/reactbits/ClickSpark/ClickSpark';
 import { chapters, path, profile, projects, stackGroups } from './data';
 import type { Chapter, Project } from './data';
+import { tr } from './i18n';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -37,10 +38,10 @@ function Nav() {
       <a href="#inicio" className="nav__brand">
         <Star size={12} /> Fábio Moretão
       </a>
-      <nav aria-label="Seções">
-        <a href="#cap-1">Sobre</a>
-        <a href="#cap-2">Projetos</a>
-        <a href="#cap-3">Contato</a>
+      <nav aria-label={tr('Seções', 'Sections')}>
+        <a href="#cap-1">{tr('Sobre', 'About')}</a>
+        <a href="#cap-2">{tr('Projetos', 'Projects')}</a>
+        <a href="#cap-3">{tr('Contato', 'Contact')}</a>
       </nav>
     </header>
   );
@@ -425,16 +426,27 @@ function Hero() {
       <figure className="hero__plaque">
         <span className="hero__plaque-n">Fig. 01</span>
         <figcaption>
-          <strong>Busto de mulher velada</strong>, atribuído a Raffaelle Monti, séc. XIX.
-          <br />
-          Scan 3D: Scan the World.
-          <br />
-          Ao fundo, o céu do norte de Albrecht Dürer, 1515.
+          {tr(
+            <>
+              <strong>Busto de mulher velada</strong>, atribuído a Raffaelle Monti, séc. XIX.
+              <br />
+              Scan 3D: Scan the World.
+              <br />
+              Ao fundo, o céu do norte de Albrecht Dürer, 1515.
+            </>,
+            <>
+              <strong>Bust of a veiled woman</strong>, attributed to Raffaelle Monti, 19th century.
+              <br />
+              3D scan: Scan the World.
+              <br />
+              Behind it, the northern sky by Albrecht Dürer, 1515.
+            </>
+          )}
         </figcaption>
       </figure>
 
       <a className="hero__scroll" href="#sobre">
-        Role <span aria-hidden="true" />
+        {tr('Role', 'Scroll')} <span aria-hidden="true" />
       </a>
     </section>
   );
@@ -450,36 +462,39 @@ function About() {
       <Torn side="top" seed="sobre" />
       <div className="wrap summary">
         <div className="summary__head reveal">
-          <p className="kicker">Em resumo</p>
+          <p className="kicker">{tr('Em resumo', 'In short')}</p>
           <ScrollReveal splitBy="words" effect="rise" baseOpacity={0.12} enableBlur blurStrength={6} textClassName="about__text">
-            Desenvolvedor full-stack em P&D de telemetria. Trabalho com Node.js, TypeScript, React e bancos relacionais, numa plataforma que lida com dados de frotas em grande volume.
+            {tr(
+              'Desenvolvedor full-stack em P&D de telemetria. Trabalho com Node.js, TypeScript, React e bancos relacionais, numa plataforma que lida com dados de frotas em grande volume.',
+              'Full-stack developer in telemetry R&D. I work with Node.js, TypeScript, React and relational databases on a platform that handles fleet data at high volume.'
+            )}
           </ScrollReveal>
         </div>
 
         <figure className="summary__fig">
           <Window name="lute" ar={1500 / 1039} crop={[0.5, 0.05, 0.9, 0.95]} />
           <figcaption>
-            Albrecht Dürer, <em>O desenhista e o alaúde</em>, 1525
+            Albrecht Dürer, <em>{tr('O desenhista e o alaúde', 'Draughtsman Drawing a Lute')}</em>, 1525
           </figcaption>
         </figure>
 
         <dl className="summary__facts reveal">
           <div>
-            <dt>Hoje</dt>
+            <dt>{tr('Hoje', 'Now')}</dt>
             <dd>
-              P&amp;D de Telemetria na Chiptronic
-              <span>Estágio · APIs, dados e interfaces de frota</span>
+              {tr('P&D de Telemetria na Chiptronic', 'Telemetry R&D at Chiptronic')}
+              <span>{tr('Estágio · APIs, dados e interfaces de frota', 'Internship · APIs, data and fleet interfaces')}</span>
             </dd>
           </div>
           <div>
-            <dt>Formação</dt>
+            <dt>{tr('Formação', 'Education')}</dt>
             <dd>
-              Análise e Desenvolvimento de Sistemas
-              <span>FATEC Ourinhos · conclusão em dez/2026</span>
+              {tr('Análise e Desenvolvimento de Sistemas', 'Systems Analysis and Development')}
+              <span>{tr('FATEC Ourinhos · conclusão em dez/2026', 'FATEC Ourinhos · graduating Dec 2026')}</span>
             </dd>
           </div>
           <div>
-            <dt>Stack principal</dt>
+            <dt>{tr('Stack principal', 'Main stack')}</dt>
             <dd>
               <ul className="tags">
                 {quick.map(t => (
@@ -489,9 +504,9 @@ function About() {
             </dd>
           </div>
           <div>
-            <dt>Fale comigo</dt>
+            <dt>{tr('Fale comigo', 'Get in touch')}</dt>
             <dd className="summary__links">
-              <a href={`mailto:${profile.email}`}>E-mail</a>
+              <a href={`mailto:${profile.email}`}>{tr('E-mail', 'Email')}</a>
               <a href={profile.linkedin} target="_blank" rel="noreferrer">
                 LinkedIn ↗
               </a>
@@ -502,8 +517,8 @@ function About() {
           </div>
         </dl>
 
-        <nav className="toc reveal" aria-label="Sumário">
-          <p className="toc__label">Sumário</p>
+        <nav className="toc reveal" aria-label={tr('Sumário', 'Contents')}>
+          <p className="toc__label">{tr('Sumário', 'Contents')}</p>
           <ol>
             {chapters.map(c => (
               <li key={c.id}>
@@ -530,7 +545,14 @@ function AboutBody() {
     <>
       <div className="route" id="trajetoria">
         <h3 className="sub">
-          Do suporte <em>à engenharia de software</em>
+          {tr(
+            <>
+              Do suporte <em>à engenharia de software</em>
+            </>,
+            <>
+              From support <em>to software engineering</em>
+            </>
+          )}
         </h3>
         <ol className="route__list reveal">
           <span className="route__track" aria-hidden="true" />
@@ -581,7 +603,7 @@ function ProjectsBody({ c }: { c: Chapter }) {
       </div>
       <div className="allwork reveal" id="todos">
         <a className="allwork__go" href="#/projetos">
-          Ver todos os projetos <span aria-hidden="true">→</span>
+          {tr('Ver todos os projetos', 'See all projects')} <span aria-hidden="true">→</span>
         </a>
       </div>
     </>
@@ -616,14 +638,14 @@ function EndCard({ c }: { c: (typeof chapters)[number] }) {
 
           <div className="endcard__text">
             <p className="cover__kicker ec">
-              Capítulo {c.n} · {c.title}
+              {tr('Capítulo', 'Chapter')} {c.n} · {c.title}
             </p>
-            <h2 className="ec">Vamos conversar</h2>
+            <h2 className="ec">{c.kicker}</h2>
             <p className="endcard__lead ec">{c.lead}</p>
             <div className="ec">
               <button type="button" className="mail" onClick={copy}>
                 <span className="mail__addr">{profile.email}</span>
-                <span className="mail__hint">{copied ? 'E-mail copiado ✓' : 'Clique para copiar'}</span>
+                <span className="mail__hint">{copied ? tr('E-mail copiado ✓', 'Email copied ✓') : tr('Clique para copiar', 'Click to copy')}</span>
               </button>
             </div>
             <div className="contact__links ec">
@@ -641,7 +663,7 @@ function EndCard({ c }: { c: (typeof chapters)[number] }) {
 
           <footer className="foot endcard__foot">
             <span>© {new Date().getFullYear()} {profile.fullName}</span>
-            <span>Gravuras em domínio público · React · Three.js · React Bits</span>
+            <span>{tr('Gravuras em domínio público', 'Public-domain engravings')} · React · Three.js · React Bits</span>
           </footer>
         </div>
       </div>
@@ -670,9 +692,9 @@ function CaseCard({ p, n }: { p: Project; n: number }) {
 
           <div className="case__body">
             <div className="case__text">
-              <h4>O problema</h4>
+              <h4>{tr('O problema', 'The problem')}</h4>
               <p>{p.problem}</p>
-              <h4>Como resolvi</h4>
+              <h4>{tr('Como resolvi', 'How I solved it')}</h4>
               <ul>
                 {p.approach.map(a => (
                   <li key={a}>{a}</li>
@@ -734,7 +756,7 @@ function Chapters() {
               </span>
               <div className="cover__title">
                 <p className="cover__kicker">
-                  Capítulo {c.n} · {c.kicker}
+                  {tr('Capítulo', 'Chapter')} {c.n} · {c.kicker}
                 </p>
                 <h2>{c.title}</h2>
               </div>
@@ -774,7 +796,7 @@ function Chapters() {
 // Índice fixo dos capítulos (algarismos romanos), como numa edição impressa
 function ChapterIndex() {
   return (
-    <nav className="chindex" aria-label="Capítulos">
+    <nav className="chindex" aria-label={tr('Capítulos', 'Chapters')}>
       {chapters.map(c => (
         <a key={c.id} href={`#${c.id}`} data-for={c.id}>
           <span>{c.n}</span>
@@ -1331,24 +1353,27 @@ function ProjectsPage() {
           </div>
           <div className="pp-head__text">
             <a className="pp-back" href="#cap-2">
-              <span aria-hidden="true">←</span> Voltar ao início
+              <span aria-hidden="true">←</span> {tr('Voltar ao início', 'Back to the start')}
             </a>
-            <p className="cover__kicker">Apêndice · Capítulo II</p>
-            <h1 className="pp-title">Todos os projetos</h1>
+            <p className="cover__kicker">{tr('Apêndice · Capítulo II', 'Appendix · Chapter II')}</p>
+            <h1 className="pp-title">{tr('Todos os projetos', 'All projects')}</h1>
             <p className="pp-lead">
-              {projects.length} projetos, do portal público aos algoritmos: o problema de cada um, como foi resolvido e com que stack.
+              {tr(
+                `${projects.length} projetos, do portal público aos algoritmos: o problema de cada um, como foi resolvido e com que stack.`,
+                `${projects.length} projects, from the public portal to the algorithms: the problem behind each one, how it was solved and with what stack.`
+              )}
             </p>
           </div>
           <p className="pp-cap">
-            <span>Fig. 05</span> Museu de Ole Worm, <i>Musei Wormiani Historia</i>, 1655 · Wellcome Collection, CC BY 4.0
+            <span>Fig. 05</span> {tr('Museu de Ole Worm', "Ole Worm's museum")}, <i>Musei Wormiani Historia</i>, 1655 · Wellcome Collection, CC BY 4.0
           </p>
         </header>
 
         <section className="band paper pp-body">
           <Torn side="top" seed="pp-a" />
           <div className="wrap">
-            <nav className="toc pp-index reveal" aria-label="Índice dos projetos">
-              <p className="toc__label">Índice</p>
+            <nav className="toc pp-index reveal" aria-label={tr('Índice dos projetos', 'Project index')}>
+              <p className="toc__label">{tr('Índice', 'Index')}</p>
               <ol>
                 {projects.map((p, i) => (
                   <li key={p.id}>
@@ -1372,7 +1397,7 @@ function ProjectsPage() {
 
             <footer className="pp-foot">
               <a className="allwork__go" href="#cap-2">
-                <span aria-hidden="true">←</span> Voltar ao início
+                <span aria-hidden="true">←</span> {tr('Voltar ao início', 'Back to the start')}
               </a>
               <span>
                 © {new Date().getFullYear()} {profile.fullName}

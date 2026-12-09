@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
 import { usePen, INK as PEN_INK, PARCHMENT, CHALK, type Crop } from './Plate';
 import { gsap } from 'gsap';
 import CircularGallery from './reactbits/CircularGallery/CircularGallery';
+import { tr } from '../i18n';
 
 /* A prancha de cada projeto, no estilo do livro (tinta sobre o papel, carmim só como rubrica):
      Turismo Timburi, Bancada e MindFlow → a primeira tela desenhada a bico de pena, com a galeria das telas
@@ -51,10 +52,10 @@ const HALL_BG: Record<string, { ar: number; crop: Crop }> = {
 // o vídeo de cada projeto funcionando (public/videos), aberto na mesma sala da galeria
 type Film = { src: string; poster: string; cap: string; bg: string };
 const FILMS: Record<string, Film> = {
-  timburi: { src: './videos/timburi.mp4', poster: './videos/timburi.jpg', bg: 'merian', cap: 'O portal pelo visitante: mapa, pontos turísticos, guias, artesanato e eventos' },
-  bancada: { src: './videos/bancada.mp4', poster: './videos/bancada.jpg', bg: 'amman', cap: 'Da entrada à entrega: orçamento, revisão pedida pelo cliente, aprovação e reparo' },
-  mindflow: { src: './videos/mindflow.mp4', poster: './videos/mindflow.jpg', bg: 'aquedutos', cap: 'Cadastro de paciente com a primeira sessão, agenda e financeiro (API simulada)' },
-  encontros: { src: './videos/encontros.mp4', poster: './videos/encontros.jpg', bg: 'celeste', cap: 'Dataset conferido com o gabarito e 1 milhão de registros em 0,3 s' }
+  timburi: { src: './videos/timburi.mp4', poster: './videos/timburi.jpg', bg: 'merian', cap: tr('O portal pelo visitante: mapa, pontos turísticos, guias, artesanato e eventos', "The portal from the visitor's side: map, attractions, guides, crafts and events") },
+  bancada: { src: './videos/bancada.mp4', poster: './videos/bancada.jpg', bg: 'amman', cap: tr('Da entrada à entrega: orçamento, revisão pedida pelo cliente, aprovação e reparo', 'From intake to delivery: quote, revision requested by the customer, approval and repair') },
+  mindflow: { src: './videos/mindflow.mp4', poster: './videos/mindflow.jpg', bg: 'aquedutos', cap: tr('Cadastro de paciente com a primeira sessão, agenda e financeiro (API simulada)', 'Registering a patient with their first session, schedule and finances (mock API)') },
+  encontros: { src: './videos/encontros.mp4', poster: './videos/encontros.jpg', bg: 'celeste', cap: tr('Dataset conferido com o gabarito e 1 milhão de registros em 0,3 s', 'Dataset checked against the answer key, and 1 million records in 0.3 s') }
 };
 
 const rectOf = (el: Element | null): Box | null => {
@@ -158,7 +159,7 @@ function Lightbox({ title, shots, film, bg, from, onClose }: { title: string; sh
         e.preventDefault();
         close();
       }}
-      aria-label={film ? `${title}: vídeo` : `${title}: telas`}
+      aria-label={film ? `${title}: ${tr('vídeo', 'video')}` : `${title}: ${tr('telas', 'screens')}`}
       style={{ '--t': `${box.t}px`, '--r': `${box.r}px`, '--b': `${box.b}px`, '--l': `${box.l}px` } as CSSProperties}
     >
       {/* ao fundo, a gravura da época desenhada a giz enquanto a sala abre, como o mapa do céu no hero */}
@@ -168,7 +169,7 @@ function Lightbox({ title, shots, film, bg, from, onClose }: { title: string; sh
       <header className="hall__top">
         <p className="hall__title">{title}</p>
         <button type="button" className="hall__close" onClick={close}>
-          Fechar <span aria-hidden="true">✕</span>
+          {tr('Fechar', 'Close')} <span aria-hidden="true">✕</span>
         </button>
       </header>
       {film ? (
@@ -197,7 +198,7 @@ function Lightbox({ title, shots, film, bg, from, onClose }: { title: string; sh
       )}
       {!film && (
         <p className="hall__hint" aria-hidden="true">
-          Arraste ou role · clique numa tela para abrir
+          {tr('Arraste ou role · clique numa tela para abrir', 'Drag or scroll · click a screen to open it')}
         </p>
       )}
     </dialog>
@@ -212,7 +213,7 @@ function FilmButton({ id, title, anchor }: { id: string; title: string; anchor: 
   return (
     <>
       <button type="button" className="engr__more engr__film" onClick={() => setFrom(rectOf(anchor.current))}>
-        Ver em vídeo <span aria-hidden="true">▶</span>
+        {tr('Ver em vídeo', 'Watch video')} <span aria-hidden="true">▶</span>
       </button>
       {from !== undefined && <Lightbox title={title} film={film} bg={film.bg} from={from} onClose={() => setFrom(undefined)} />}
     </>
@@ -263,14 +264,14 @@ function ScreenPlate({ pen, shots, label, title, bg, id }: Screens & { id: strin
   });
   return (
     <div className="engr engr--screens">
-      <button ref={plate} type="button" className="engr__plate engr__open" style={{ aspectRatio: 16 / 9 }} onClick={show} aria-label={`${label}: abrir as telas em tamanho grande`}>
+      <button ref={plate} type="button" className="engr__plate engr__open" style={{ aspectRatio: 16 / 9 }} onClick={show} aria-label={`${label}: ${tr('abrir as telas em tamanho grande', 'open the screens full size')}`}>
         <canvas ref={ref} className="pen engr__pen" />
       </button>
       <div className="engr__row">
         <p className="engr__credit">Fig. 1: {shots[0].cap}</p>
         <span className="engr__links">
           <button type="button" className="engr__more" onClick={show}>
-            Ver as {shots.length} telas <span aria-hidden="true">↗</span>
+            {tr(`Ver as ${shots.length} telas`, `See all ${shots.length} screens`)} <span aria-hidden="true">↗</span>
           </button>
           <FilmButton id={id} title={title} anchor={plate} />
         </span>
@@ -284,13 +285,13 @@ const TIMBURI_SCREENS: Screens = {
   pen: 'timburi-1',
   title: 'Turismo Timburi',
   bg: 'merian',
-  label: 'Telas do Turismo Timburi',
+  label: tr('Telas do Turismo Timburi', 'Turismo Timburi screens'),
   shots: [
-    { src: './shots/timburi-1.jpg', cap: 'página inicial do portal' },
-    { src: './shots/timburi-2.jpg', cap: 'pontos turísticos, com filtros por categoria' },
-    { src: './shots/timburi-3.jpg', cap: 'mapa do município com os pontos marcados' },
-    { src: './shots/timburi-4.jpg', cap: 'onde ficar e comer' },
-    { src: './shots/timburi-5.jpg', cap: 'artesanato e artesãos locais' }
+    { src: './shots/timburi-1.jpg', cap: tr('página inicial do portal', 'portal home page') },
+    { src: './shots/timburi-2.jpg', cap: tr('pontos turísticos, com filtros por categoria', 'attractions, with category filters') },
+    { src: './shots/timburi-3.jpg', cap: tr('mapa do município com os pontos marcados', 'map of the town with the places marked') },
+    { src: './shots/timburi-4.jpg', cap: tr('onde ficar e comer', 'where to stay and eat') },
+    { src: './shots/timburi-5.jpg', cap: tr('artesanato e artesãos locais', 'local crafts and artisans') }
   ]
 };
 
@@ -298,13 +299,13 @@ const MINDFLOW_SCREENS: Screens = {
   pen: 'mindflow-1',
   title: 'MindFlow',
   bg: 'aquedutos',
-  label: 'Telas do MindFlow',
+  label: tr('Telas do MindFlow', 'MindFlow screens'),
   shots: [
-    { src: './shots/mindflow-1.jpg', cap: 'painel da clínica: indicadores e agenda do dia' },
-    { src: './shots/mindflow-2.jpg', cap: 'pacientes, com busca e situação do cadastro' },
-    { src: './shots/mindflow-3.jpg', cap: 'cadastro em etapas, já agendando a primeira sessão' },
-    { src: './shots/mindflow-4.jpg', cap: 'agenda com calendário e pagamentos pendentes' },
-    { src: './shots/mindflow-5.jpg', cap: 'financeiro: receitas, despesas e lucro do período' }
+    { src: './shots/mindflow-1.jpg', cap: tr('painel da clínica: indicadores e agenda do dia', "clinic dashboard: metrics and today's schedule") },
+    { src: './shots/mindflow-2.jpg', cap: tr('pacientes, com busca e situação do cadastro', 'patients, with search and registration status') },
+    { src: './shots/mindflow-3.jpg', cap: tr('cadastro em etapas, já agendando a primeira sessão', 'step-by-step registration, already booking the first session') },
+    { src: './shots/mindflow-4.jpg', cap: tr('agenda com calendário e pagamentos pendentes', 'schedule with calendar and pending payments') },
+    { src: './shots/mindflow-5.jpg', cap: tr('financeiro: receitas, despesas e lucro do período', 'finances: income, expenses and profit for the period') }
   ]
 };
 
@@ -312,12 +313,12 @@ const BANCADA_SCREENS: Screens = {
   pen: 'bancada-1',
   title: 'Bancada',
   bg: 'amman',
-  label: 'Telas do Bancada',
+  label: tr('Telas do Bancada', 'Bancada screens'),
   shots: [
-    { src: './shots/bancada-1.jpg', cap: 'fila da oficina e detalhe da ordem de serviço' },
-    { src: './shots/bancada-2.jpg', cap: 'diagnóstico e orçamento' },
-    { src: './shots/bancada-3.jpg', cap: 'link privado para o cliente acompanhar' },
-    { src: './shots/bancada-4.jpg', cap: 'andamento do reparo até a entrega' }
+    { src: './shots/bancada-1.jpg', cap: tr('fila da oficina e detalhe da ordem de serviço', 'workshop queue and work order details') },
+    { src: './shots/bancada-2.jpg', cap: tr('diagnóstico e orçamento', 'diagnosis and quote') },
+    { src: './shots/bancada-3.jpg', cap: tr('link privado para o cliente acompanhar', 'private link for the customer to follow along') },
+    { src: './shots/bancada-4.jpg', cap: tr('andamento do reparo até a entrega', 'repair progress through to delivery') }
   ]
 };
 
@@ -329,8 +330,8 @@ function Haversine() {
         <HaversineDiagram />
       </div>
       <div className="engr__row">
-        <p className="engr__credit">Fig. 1: pontos de um mesmo instante e a janela de latitude</p>
-        <FilmButton id="encontros" title="Detecção de Encontros" anchor={plate} />
+        <p className="engr__credit">Fig. 1: {tr('pontos de um mesmo instante e a janela de latitude', 'points at the same instant and the latitude window')}</p>
+        <FilmButton id="encontros" title={tr('Detecção de Encontros', 'Encounter Detection')} anchor={plate} />
       </div>
     </div>
   );
@@ -343,12 +344,12 @@ function HaversineDiagram() {
     [40, 60], [92, 150], [130, 44], [168, 210], [205, 120], [232, 128], [262, 70], [300, 182], [338, 96], [372, 220], [410, 140], [446, 58]
   ];
   return (
-    <svg viewBox="0 0 480 280" role="img" aria-label="Pontos de um mesmo instante, janela de latitude e um par a menos de 20 metros">
+    <svg viewBox="0 0 480 280" role="img" aria-label={tr('Pontos de um mesmo instante, janela de latitude e um par a menos de 20 metros', 'Points at the same instant, the latitude window and a pair less than 20 meters apart')}>
       <Defs id={id} />
       <rect x="0" y="104" width="480" height="40" fill={`url(#${id}-r)`} opacity=".55" />
       <line x1="0" y1="104" x2="480" y2="104" stroke={RED} strokeDasharray="2 4" />
       <line x1="0" y1="144" x2="480" y2="144" stroke={RED} strokeDasharray="2 4" />
-      <text x="8" y="97" fill={RED} fontSize="14" style={ITAL}>janela de latitude</text>
+      <text x="8" y="97" fill={RED} fontSize="14" style={ITAL}>{tr('janela de latitude', 'latitude window')}</text>
       {pts.map(([x, y], i) => {
         const pair = i === 4 || i === 5;
         // cada posição é uma estrela de quatro pontas, a mesma do cursor do site
@@ -365,9 +366,9 @@ function HaversineDiagram() {
       })}
       <circle cx="218.5" cy="124" r="30" fill="none" stroke={RED} strokeWidth="1" className="pulse-ring" />
       <line x1="205" y1="120" x2="232" y2="128" stroke={RED} strokeWidth="1.4" />
-      <text x="254" y="168" fill={RED} fontSize="14" style={ITAL}>d &lt; 20 m: encontro</text>
+      <text x="254" y="168" fill={RED} fontSize="14" style={ITAL}>d &lt; 20 m: {tr('encontro', 'encounter')}</text>
       <text x="8" y="258" fill={INK} fontSize="15" style={ITAL}>a = sin²(Δφ/2) + cos φ₁ · cos φ₂ · sin²(Δλ/2)</text>
-      <text x="8" y="277" fill={SOFT} fontSize="14" style={ITAL}>d = 2R · asin(√a),  R = 6.371.000 m</text>
+      <text x="8" y="277" fill={SOFT} fontSize="14" style={ITAL}>d = 2R · asin(√a),  R = {tr('6.371.000', '6,371,000')} m</text>
     </svg>
   );
 }
