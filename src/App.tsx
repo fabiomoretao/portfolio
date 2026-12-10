@@ -448,7 +448,7 @@ function Hero() {
       {/* para quem chega com pressa: o que eu faço, já na primeira tela */}
       <div className="hero__role">
         <p className="hero__role-t">{profile.role}</p>
-        <p className="hero__role-s">Node.js · TypeScript · React · PostgreSQL</p>
+        <p className="hero__role-s">{tr('Da regra de negócio ao banco de dados', 'From business rules to the database')}</p>
         <a className="hero__role-cv" href={cvHref} target="_blank" rel="noreferrer">
           {tr('Currículo (PDF)', 'Résumé (PDF)')} <span aria-hidden="true">↗</span>
         </a>
@@ -474,8 +474,8 @@ function About() {
           <p className="kicker">{tr('Em resumo', 'In short')}</p>
           <ScrollReveal splitBy="words" effect="rise" baseOpacity={0.12} enableBlur blurStrength={6} textClassName="about__text">
             {tr(
-              'Desenvolvedor full-stack em P&D de telemetria. Trabalho com Node.js, TypeScript, React e bancos relacionais, numa plataforma que lida com dados de frotas em grande volume.',
-              'Full-stack developer in telemetry R&D. I work with Node.js, TypeScript, React and relational databases on a platform that handles fleet data at high volume.'
+              'Desenvolvedor full-stack. Começo pelo problema: entendo a regra de negócio, decido onde cada regra deve ficar e só então escrevo o código. Uso IA no dia a dia e confiro o que ela produz com testes e com dados reais.',
+              'Full-stack developer. I start with the problem: I understand the business rule, decide where each rule belongs and only then write the code. I use AI every day and check what it produces with tests and real data.'
             )}
           </ScrollReveal>
         </div>

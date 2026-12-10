@@ -600,9 +600,7 @@ html[data-surface='paper'] .nav .star {
 
 .hero__role-s {
   color: var(--muted);
-  font: 500 11px/1.4 var(--sans);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font: 400 14px/1.4 var(--sans);
 }
 
 .hero__role-cv {

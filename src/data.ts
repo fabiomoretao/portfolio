@@ -30,25 +30,25 @@ export const path = [
     n: '01',
     title: tr('Suporte de TI', 'IT Support'),
     where: tr('Prefeitura de Timburi · 2024–2025', 'Timburi City Hall · 2024–2025'),
-    text: tr('Atendimento a secretarias, escolas e unidades de saúde: diagnóstico de hardware, software e rede, manutenção de computadores e suporte aos usuários.', 'Support for city departments, schools and health units: hardware, software and network troubleshooting, computer maintenance and user support.')
+    text: tr('Diagnóstico de hardware, software e rede para secretarias, escolas e unidades de saúde. Foi onde aprendi a investigar antes de mexer e a explicar a solução para quem usa.', 'Hardware, software and network troubleshooting for city departments, schools and health units. It taught me to investigate before changing anything and to explain the fix to the people who use it.')
   },
   {
     n: '02',
     title: tr('Graduação', 'Degree'),
     where: 'FATEC Ourinhos · 2024–2026',
-    text: tr('Análise e Desenvolvimento de Sistemas. Projetos em React, Node.js e PostgreSQL, do levantamento de requisitos ao deploy.', 'Systems Analysis and Development. Projects in React, Node.js and PostgreSQL, from requirements gathering to deployment.')
+    text: tr('Análise e Desenvolvimento de Sistemas, concluída em 2026. Projetos do levantamento de requisitos ao deploy, quase sempre em equipe.', 'Systems Analysis and Development, completed in 2026. Projects from requirements gathering to deployment, mostly as part of a team.')
   },
   {
     n: '03',
     title: tr('P&D de Telemetria', 'Telemetry R&D'),
     where: tr('Chiptronic · 2025–hoje', 'Chiptronic · 2025–present'),
-    text: tr('APIs REST em Node.js e TypeScript, consultas em tabelas de 18 milhões de registros, migração de dados legados e interfaces com mapas, gráficos e geocercas.', 'REST APIs in Node.js and TypeScript, queries on tables with 18 million records, legacy data migration, and interfaces with maps, charts and geofences.')
+    text: tr('APIs REST em Node.js, TypeScript e Fastify numa plataforma com grande volume de dados. Padronizei erros e validações com Zod, migrei dados legados com regras de consistência e construí interfaces com mapas, gráficos e geocercas.', 'REST APIs in Node.js, TypeScript and Fastify on a platform with high data volume. I standardized errors and validation with Zod, migrated legacy data with consistency rules and built interfaces with maps, charts and geofences.')
   },
   {
     n: '04',
-    title: tr('Engenharia de software', 'Software engineering'),
+    title: tr('Engenharia de produto', 'Product engineering'),
     where: tr('O próximo passo', 'The next step'),
-    text: tr('Qualidade, arquitetura e escala, com o olhar voltado para engenharia de produto e liderança técnica.', 'Quality, architecture and scale, with an eye on product engineering and technical leadership.')
+    text: tr('Entender o problema de quem usa, decidir o que construir e garantir que funcione em escala.', 'Understanding the problem of the people who use it, deciding what to build and making sure it works at scale.')
   }
 ];
 
@@ -71,10 +71,10 @@ export const projects: Project[] = [
     problem:
       tr('Um portal com dois públicos. O visitante navega sem criar conta e encontra pontos turísticos, serviços, eventos, guias e artesanato. Gestores, guias e artesãos entram na Área de Parceiros para cuidar do próprio conteúdo.', 'A portal with two audiences. Visitors browse without an account and find attractions, services, events, guides and local crafts. Managers, guides and artisans sign in to the Partner Area to manage their own content.'),
     approach: [
-      tr('Código separado em rotas, domínios, componentes e infraestrutura, com o histórico das alterações do banco versionado junto.', 'Code split into routes, domains, components and infrastructure, with the history of database changes versioned alongside it.'),
-      tr('Supabase concentra o banco PostgreSQL, o login dos parceiros e o armazenamento de arquivos.', 'Supabase hosts the PostgreSQL database, partner sign-in and file storage.'),
-      tr('Testes de unidade, de banco, de HTTP, de ponta a ponta e de acessibilidade, com Vitest, PGlite e Playwright.', 'Unit, database, HTTP, end-to-end and accessibility tests, with Vitest, PGlite and Playwright.'),
-      tr('Documentação de requisitos, arquitetura, banco de dados, design system e desenvolvimento.', 'Documentation of requirements, architecture, database, design system and development.')
+      tr('Código separado em rotas, domínios, componentes e infraestrutura, e as alterações do banco versionadas junto com o código, para o banco evoluir junto com o sistema.', 'Code split into routes, domains, components and infrastructure, with database changes versioned alongside the code so the database evolves with the system.'),
+      tr('Supabase concentra banco PostgreSQL, login dos parceiros e arquivos num serviço só, o que mantém a operação simples.', 'Supabase hosts the PostgreSQL database, partner sign-in and file storage in a single service, which keeps operations simple.'),
+      tr('Testes de unidade, banco, HTTP, ponta a ponta e acessibilidade com Vitest, PGlite e Playwright, porque um portal público precisa funcionar para qualquer visitante.', 'Unit, database, HTTP, end-to-end and accessibility tests with Vitest, PGlite and Playwright, because a public portal has to work for every visitor.'),
+      tr('Documentação de requisitos, arquitetura, banco de dados e design system, para outra pessoa conseguir continuar o projeto.', 'Documentation of requirements, architecture, database and design system, so someone else can pick up the project.')
     ],
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind 4', 'Supabase', 'GSAP', 'Three.js', 'Playwright'],
     links: [{ label: tr('Ver online', 'View live'), href: 'https://timburiturismo-dev.vercel.app/' }]
@@ -86,9 +86,9 @@ export const projects: Project[] = [
     problem:
       tr('Oficinas de reparo de instrumentos perdem o controle quando orçamento, aprovação e andamento ficam espalhados em mensagens, papel e planilha.', 'Instrument repair shops lose track of jobs when quotes, approvals and progress are scattered across messages, paper and spreadsheets.'),
     approach: [
-      tr('A ordem de serviço percorre uma máquina de estados compartilhada entre front e API, da entrada até a entrega.', 'Each work order moves through a state machine shared by the front end and the API, from intake to delivery.'),
+      tr('A ordem de serviço segue uma máquina de estados compartilhada entre front e API, da entrada até a entrega. Assim a tela e o servidor nunca discordam sobre o que pode acontecer em cada etapa.', 'Each work order follows a state machine shared by the front end and the API, from intake to delivery. That way the screen and the server never disagree about what can happen at each step.'),
       tr('Orçamento com versões, para saber qual está valendo. O cliente acompanha e responde por um link privado, sem criar conta.', 'Versioned quotes, so it is always clear which one is current. Customers follow along and respond through a private link, without creating an account.'),
-      tr('Planos Solo e Equipe, com o limite de acessos garantido pela API, não só pela interface.', 'Solo and Team plans, with the seat limit enforced by the API, not just the interface.')
+      tr('Limite de acessos dos planos Solo e Equipe validado na API, porque uma regra que existe só na tela pode ser contornada.', 'The seat limit of the Solo and Team plans is enforced by the API, because a rule that only exists on screen can be bypassed.')
     ],
     stack: ['React 19', 'Express 5', 'Kysely', 'TanStack Query', 'Zod', 'React Bits'],
     links: [{ label: tr('Repositório', 'Repository'), href: 'https://github.com/fabiomoretao/bancada-saas' }]
@@ -100,9 +100,9 @@ export const projects: Project[] = [
     problem:
       tr('Clínicas diferentes no mesmo sistema, cada uma com profissionais, pacientes, agenda e financeiro próprios. Nada pode vazar de uma para outra.', 'Different clinics in the same system, each with its own professionals, patients, schedule and finances. Nothing can leak from one clinic to another.'),
     approach: [
-      tr('Páginas só compõem a tela; regra de negócio, validação e HTTP vivem em hooks, schemas e serviços.', 'Pages only compose the screen; business rules, validation and HTTP live in hooks, schemas and services.'),
-      tr('Toda chamada passa por um cliente HTTP central, consumindo apenas endpoints documentados.', 'Every call goes through a central HTTP client and uses only documented endpoints.'),
-      tr('Formulários com React Hook Form e Zod, testes com Vitest e Testing Library.', 'Forms with React Hook Form and Zod, tests with Vitest and Testing Library.')
+      tr('Páginas só montam a tela. Regra de negócio, validação e HTTP ficam em hooks, schemas e serviços, onde podem ser testados sem a interface.', 'Pages only build the screen. Business rules, validation and HTTP live in hooks, schemas and services, where they can be tested without the interface.'),
+      tr('Toda chamada passa por um cliente HTTP central e usa apenas endpoints documentados, então uma mudança na API se ajusta num lugar só.', 'Every call goes through a central HTTP client and uses only documented endpoints, so a change in the API is handled in one place.'),
+      tr('Formulários validados com React Hook Form e Zod antes de chegar à API, e testes com Vitest e Testing Library.', 'Forms validated with React Hook Form and Zod before reaching the API, and tests with Vitest and Testing Library.')
     ],
     stack: ['Next.js 15', 'TypeScript', 'Tailwind 4', 'HeroUI', 'Zod', 'Vitest']
   },
@@ -148,7 +148,7 @@ export const chapters: Chapter[] = [
     kind: 'about',
     title: tr('Sobre mim', 'About me'),
     kicker: tr('Trajetória e stack', 'Background and stack'),
-    lead: tr('Sou desenvolvedor full-stack e trabalho no time de P&D da Chiptronic, numa plataforma de telemetria veicular que processa dados de frotas em grande volume. Antes disso, fui estagiário de suporte de TI na Prefeitura de Timburi.', 'I\'m a full-stack developer on the R&D team at Chiptronic, working on a vehicle telemetry platform that processes fleet data at high volume. Before that, I was an IT support intern at Timburi City Hall.'),
+    lead: tr('Sou desenvolvedor full-stack no time de P&D da Chiptronic. Antes de otimizar, eu meço. Regra importante eu garanto na API, não só na tela. E valido o resultado com dados reais antes de dar por pronto. Antes disso, no suporte de TI da Prefeitura de Timburi, aprendi a diagnosticar problemas com método e a explicar a solução para quem não é da área.', 'I\'m a full-stack developer on the R&D team at Chiptronic. I measure before I optimize. Important rules are enforced in the API, not just on screen. And I check the result against real data before calling it done. Before that, in IT support at Timburi City Hall, I learned to diagnose problems methodically and to explain the fix to people outside tech.'),
     plate: { name: 'melencolia', ar: 1398 / 1800, fig: '02', work: 'Melencolia I', author: 'Albrecht Dürer', date: '1514' },
     win: { name: 'faust', ar: 1129 / 1500, crop: [0.04, 0.02, 0.86, 0.88], work: tr('Fausto', 'Faust'), author: 'Rembrandt', date: 'c. 1652' },
     projects: []
