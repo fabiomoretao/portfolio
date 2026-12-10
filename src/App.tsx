@@ -473,8 +473,8 @@ function About() {
           <p className="kicker">{tr('Em resumo', 'In short')}</p>
           <ScrollReveal splitBy="words" effect="rise" baseOpacity={0.12} enableBlur blurStrength={6} textClassName="about__text">
             {tr(
-              'Desenvolvedor full-stack. Começo pelo problema: entendo a regra de negócio, decido onde cada regra deve ficar e só então escrevo o código. Uso IA no dia a dia e confiro o que ela produz com testes e com dados reais.',
-              'Full-stack developer. I start with the problem: I understand the business rule, decide where each rule belongs and only then write the code. I use AI every day and check what it produces with tests and real data.'
+              'Desenvolvedor full-stack. Começo pelo problema: entendo a regra de negócio, decido onde cada regra deve ficar e só então crio a solução. Uso IA no dia a dia e confiro o que ela produz com testes e com dados reais.',
+              'Full-stack developer. I start with the problem: I understand the business rule, decide where each rule belongs and only then build the solution. I use AI every day and check what it produces with tests and real data.'
             )}
           </ScrollReveal>
         </div>
