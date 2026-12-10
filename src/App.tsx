@@ -499,7 +499,7 @@ function About() {
             <dt>{tr('Formação', 'Education')}</dt>
             <dd>
               {tr('Análise e Desenvolvimento de Sistemas', 'Systems Analysis and Development')}
-              <span>{tr('FATEC Ourinhos · conclusão em dez/2026', 'FATEC Ourinhos · graduating Dec 2026')}</span>
+              <span>{tr('FATEC Ourinhos · concluído em 2026', 'FATEC Ourinhos · completed 2026')}</span>
             </dd>
           </div>
           <div>

@@ -155,8 +155,7 @@ li::marker {
 
 .skills {
   display: grid;
-  grid-template-columns: max-content max-content;
-  gap: 2pt 28pt;
+  gap: 2pt;
 }
 
 .skills b {
