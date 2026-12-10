@@ -19,7 +19,7 @@ Portfólio de desenvolvedor full-stack montado como um livro antigo. Cada seçã
 
 | Projeto | O que é | Stack |
 | --- | --- | --- |
-| Turismo Timburi | Portal oficial de turismo de Timburi (SP), com área de parceiros | Next.js 16, React 19, Supabase, Playwright |
+| Turismo Timburi | Portal de turismo de Timburi (SP), feito em parceria com a Prefeitura, com área de parceiros | Next.js 16, React 19, Supabase, Playwright |
 | Bancada | SaaS para oficinas de reparo de instrumentos (trabalho de graduação) | React 19, Express 5, Kysely, Zod |
 | MindFlow | SaaS multi-tenant para clínicas de saúde mental | Next.js 15, Tailwind 4, HeroUI, Vitest |
 | Detecção de Encontros | Algoritmo que acha pares a menos de 20 m no mesmo instante em grandes arquivos de geolocalização | Node.js 22, zero dependências |
@@ -86,6 +86,10 @@ O `base` do Vite é relativo (`./`), então o mesmo build funciona no GitHub Pag
 | `public/shots/` | Telas dos projetos, mostradas na galeria |
 
 Para editar um texto ou trocar a gravura de um capítulo, basta mexer em `src/data.ts`.
+
+## Currículo
+
+O site oferece o currículo em PDF no idioma da página: `public/curriculo-fabio-moretao.pdf` e `public/resume-fabio-moretao.pdf`. O link aparece na primeira tela, no resumo e no contato. A fonte editável fica em `cv/` (ver `cv/LEIA-ME.md`).
 
 ## Idiomas
 

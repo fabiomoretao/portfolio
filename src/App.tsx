@@ -16,7 +16,7 @@ import LightRays from './components/reactbits/LightRays/LightRays';
 import ScrollReveal from './components/reactbits/ScrollReveal/ScrollReveal';
 import SpotlightCard from './components/reactbits/SpotlightCard/SpotlightCard';
 import ClickSpark from './components/reactbits/ClickSpark/ClickSpark';
-import { chapters, path, profile, projects, stackGroups } from './data';
+import { chapters, cvHref, path, profile, projects, stackGroups } from './data';
 import type { Chapter, Project } from './data';
 import { tr } from './i18n';
 
@@ -445,6 +445,15 @@ function Hero() {
         </figcaption>
       </figure>
 
+      {/* para quem chega com pressa: o que eu faço, já na primeira tela */}
+      <div className="hero__role">
+        <p className="hero__role-t">{profile.role}</p>
+        <p className="hero__role-s">Node.js · TypeScript · React · PostgreSQL</p>
+        <a className="hero__role-cv" href={cvHref} target="_blank" rel="noreferrer">
+          {tr('Currículo (PDF)', 'Résumé (PDF)')} <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
       <a className="hero__scroll" href="#sobre">
         {tr('Role', 'Scroll')} <span aria-hidden="true" />
       </a>
@@ -512,6 +521,9 @@ function About() {
               </a>
               <a href={profile.github} target="_blank" rel="noreferrer">
                 GitHub ↗
+              </a>
+              <a href={cvHref} target="_blank" rel="noreferrer">
+                {tr('Currículo', 'Résumé')} ↗
               </a>
             </dd>
           </div>
@@ -654,6 +666,9 @@ function EndCard({ c }: { c: (typeof chapters)[number] }) {
               </a>
               <a href={profile.github} target="_blank" rel="noreferrer">
                 GitHub <span aria-hidden="true">↗</span>
+              </a>
+              <a href={cvHref} target="_blank" rel="noreferrer">
+                {tr('Currículo', 'Résumé')} <span aria-hidden="true">↗</span>
               </a>
             </div>
             <p className="endcard__where ec">
@@ -1009,7 +1024,7 @@ function useStory() {
             onRefresh: paintLight
           }
         })
-        .to('.hero__plaque, .hero__scroll', { autoAlpha: 0, y: -16, duration: 0.2 }, 0)
+        .to('.hero__plaque, .hero__scroll, .hero__role', { autoAlpha: 0, y: -16, duration: 0.2 }, 0)
         .to(glow, { t: 1, duration: LIT, onUpdate: paintLight }, 0)
         // um leve avanço da câmera em direção à luz
         .to('.prologue__stage', { scale: 1.05, duration: 1 }, 0)

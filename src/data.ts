@@ -13,6 +13,9 @@ export const profile = {
   location: tr('Timburi, SP', 'Timburi, SP, Brazil')
 };
 
+// currículo em PDF, no idioma do site (fonte editável em cv/, ver cv/LEIA-ME.md)
+export const cvHref = tr('./curriculo-fabio-moretao.pdf', './resume-fabio-moretao.pdf');
+
 // a stack, agrupada para quem lê com pressa
 export const stackGroups: { label: string; items: string[] }[] = [
   { label: 'Front-end', items: ['React', 'Next.js', 'TypeScript', 'Tailwind', 'Vite'] },
@@ -64,7 +67,7 @@ export const projects: Project[] = [
   {
     id: 'timburi',
     name: 'Turismo Timburi',
-    kind: tr('Portal oficial de turismo · Timburi, SP', 'Official tourism portal · Timburi, SP, Brazil'),
+    kind: tr('Portal de turismo · Em parceria com a Prefeitura de Timburi', 'Tourism portal · Built with Timburi City Hall, Brazil'),
     problem:
       tr('Um portal com dois públicos. O visitante navega sem criar conta e encontra pontos turísticos, serviços, eventos, guias e artesanato. Gestores, guias e artesãos entram na Área de Parceiros para cuidar do próprio conteúdo.', 'A portal with two audiences. Visitors browse without an account and find attractions, services, events, guides and local crafts. Managers, guides and artisans sign in to the Partner Area to manage their own content.'),
     approach: [
