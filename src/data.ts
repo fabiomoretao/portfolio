@@ -20,7 +20,7 @@ export const cvHref = tr('./curriculo-fabio-moretao.pdf', './resume-fabio-moreta
 export const stackGroups: { label: string; items: string[] }[] = [
   { label: 'Front-end', items: ['React', 'Next.js', 'TypeScript', 'Tailwind', 'Vite'] },
   { label: 'Back-end', items: ['Node.js', 'Fastify', 'Express', 'Zod'] },
-  { label: tr('Dados', 'Data'), items: ['PostgreSQL', 'MySQL', 'MikroORM', 'Supabase'] },
+  { label: tr('Dados', 'Data'), items: ['PostgreSQL', 'MySQL', 'SQL Server', 'MikroORM', 'Supabase'] },
   { label: tr('Ferramentas', 'Tools'), items: ['Git', 'Docker', 'Vercel'] },
   { label: tr('Qualidade', 'Quality'), items: ['Vitest', 'Playwright', 'Testing Library'] }
 ];
@@ -148,7 +148,7 @@ export const chapters: Chapter[] = [
     kind: 'about',
     title: tr('Sobre mim', 'About me'),
     kicker: tr('Trajetória e stack', 'Background and stack'),
-    lead: tr('Sou desenvolvedor full-stack no time de P&D da Chiptronic. Antes de otimizar, eu meço. Regra importante eu garanto na API, não só na tela. E valido o resultado com dados reais antes de dar por pronto. Antes disso, no suporte de TI da Prefeitura de Timburi, aprendi a diagnosticar problemas com método e a explicar a solução para quem não é da área.', 'I\'m a full-stack developer on the R&D team at Chiptronic. I measure before I optimize. Important rules are enforced in the API, not just on screen. And I check the result against real data before calling it done. Before that, in IT support at Timburi City Hall, I learned to diagnose problems methodically and to explain the fix to people outside tech.'),
+    lead: tr('Sou desenvolvedor full-stack e trabalho no time de P&D da Chiptronic. Gosto de entender o problema antes de sair escrevendo código. Se algo está lento, primeiro descubro o motivo. Se uma regra é importante, ela fica na API, e não só na tela. E só considero pronto depois de testar com dados de verdade. Antes da Chiptronic, fiz estágio no suporte de TI da Prefeitura de Timburi, onde aprendi a investigar problemas com calma e a explicar a solução de um jeito que qualquer pessoa entenda.', 'I\'m a full-stack developer on the R&D team at Chiptronic. I like to understand the problem before I start writing code. If something is slow, I find out why first. If a rule matters, it lives in the API, not just on the screen. And I only call it done after testing with real data. Before Chiptronic, I interned in IT support at Timburi City Hall, where I learned to work through problems calmly and explain the fix in a way anyone can follow.'),
     plate: { name: 'melencolia', ar: 1398 / 1800, fig: '02', work: 'Melencolia I', author: 'Albrecht Dürer', date: '1514' },
     win: { name: 'faust', ar: 1129 / 1500, crop: [0.04, 0.02, 0.86, 0.88], work: tr('Fausto', 'Faust'), author: 'Rembrandt', date: 'c. 1652' },
     projects: []

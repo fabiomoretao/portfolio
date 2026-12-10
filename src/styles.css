@@ -598,11 +598,6 @@ html[data-surface='paper'] .nav .star {
   font: italic 600 clamp(24px, 2.4vw, 38px) / 1.05 var(--serif);
 }
 
-.hero__role-s {
-  color: var(--muted);
-  font: 400 14px/1.4 var(--sans);
-}
-
 .hero__role-cv {
   margin-top: 6px;
   padding-bottom: 2px;
@@ -2242,12 +2237,81 @@ html.has-cursor .hall button {
   font-style: italic;
 }
 
-.stackgrid dt {
-  margin-bottom: 10px;
+/* STACK como o índice de um livro: numeral em carmim, assunto, pontilhado e as entradas */
+.stackindex {
+  margin-top: clamp(72px, 10vw, 140px);
+}
+
+.stackindex .kicker {
+  margin-bottom: 14px;
+}
+
+.stackindex__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+
+.stackindex__row {
+  display: grid;
+  grid-template-columns: 2.4em max-content minmax(32px, 1fr) max-content;
+  align-items: baseline;
+  gap: 0 16px;
+  padding: 18px 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.stackindex__n {
+  color: var(--accent-hi, var(--accent));
+  font: italic 600 22px/1 var(--serif);
+}
+
+.stackindex__k {
   color: var(--muted);
   font: 500 11px/1 var(--mono);
   letter-spacing: 0.22em;
   text-transform: uppercase;
+  transition: color 0.3s;
+}
+
+/* a linha pontilhada que leva o olho do assunto até as entradas, como num índice impresso */
+.stackindex__dots {
+  align-self: end;
+  height: 2px;
+  margin-bottom: 0.5em;
+  background: radial-gradient(circle, var(--muted) 0.9px, transparent 1.3px) 0 50% / 7px 2px repeat-x;
+  opacity: 0.6;
+  transition: opacity 0.3s;
+}
+
+.stackindex__items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 0 14px;
+  color: var(--ink);
+  font: 500 clamp(22px, 2.2vw, 30px) / 1.25 var(--serif);
+}
+
+.stackindex__items > span {
+  white-space: nowrap;
+}
+
+/* a estrela fica no meio da altura das letras minúsculas, sem mexer na linha de base do texto */
+.stackindex__items .star {
+  margin-right: 14px;
+  vertical-align: 0.22em;
+  color: var(--accent-hi, var(--accent));
+}
+
+.stackindex__row:hover .stackindex__dots {
+  opacity: 1;
+}
+
+.stackindex__row:hover .stackindex__k {
+  color: var(--ink);
 }
 
 .chapter__body .route {
@@ -2256,28 +2320,6 @@ html.has-cursor .hall button {
 
 .chapter__body .route__list {
   margin-top: 0;
-}
-
-.stackgrid {
-  margin-top: clamp(72px, 10vw, 140px);
-}
-
-.stackgrid dl {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 24px;
-  margin: 0;
-  padding-top: 18px;
-  border-top: 1px solid var(--ink);
-}
-
-.stackgrid dd {
-  margin: 0;
-}
-
-.stackgrid .tags {
-  flex-direction: column;
-  align-items: flex-start;
 }
 
 /* a porta para todos os projetos (a página vem depois) */
@@ -2330,8 +2372,25 @@ html.has-cursor .hall button {
 
 @media (max-width: 900px) {
 
-  .stackgrid dl {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* no celular o índice empilha: numeral e assunto em cima, entradas embaixo */
+  .stackindex__row {
+    grid-template-columns: 2em 1fr;
+    row-gap: 8px;
+  }
+
+  .stackindex__dots {
+    display: none;
+  }
+
+  .stackindex__items {
+    grid-column: 2;
+    justify-content: flex-start;
+    gap: 0 10px;
+    font-size: 22px;
+  }
+
+  .stackindex__items .star {
+    margin-right: 10px;
   }
 
   .toc__k {
@@ -2405,11 +2464,6 @@ html.has-cursor .hall button {
   .hero__role-t {
     font-size: 20px;
     text-shadow: 0 1px 14px rgba(18, 18, 18, 0.95);
-  }
-
-  /* a stack aparece logo na tela seguinte; aqui ela cairia em cima da estátua */
-  .hero__role-s {
-    display: none;
   }
 
   .hero__role-cv {

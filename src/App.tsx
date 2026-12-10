@@ -448,7 +448,6 @@ function Hero() {
       {/* para quem chega com pressa: o que eu faço, já na primeira tela */}
       <div className="hero__role">
         <p className="hero__role-t">{profile.role}</p>
-        <p className="hero__role-s">{tr('Da regra de negócio ao banco de dados', 'From business rules to the database')}</p>
         <a className="hero__role-cv" href={cvHref} target="_blank" rel="noreferrer">
           {tr('Currículo (PDF)', 'Résumé (PDF)')} <span aria-hidden="true">↗</span>
         </a>
@@ -582,22 +581,38 @@ function AboutBody() {
         </ol>
       </div>
 
-      <div className="stackgrid">
-        <h3 className="sub">Stack</h3>
-        <dl className="reveal">
-          {stackGroups.map(g => (
-            <div key={g.label}>
-              <dt>{g.label}</dt>
-              <dd>
-                <ul className="tags">
-                  {g.items.map(t => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
+      {/* a stack como o índice de um livro: o assunto, a linha pontilhada e as entradas */}
+      <div className="stackindex" id="stack">
+        <p className="kicker">Stack</p>
+        <h3 className="sub">
+          {tr(
+            <>
+              O que eu uso <em>no dia a dia</em>
+            </>,
+            <>
+              What I use <em>every day</em>
+            </>
+          )}
+        </h3>
+        <ol className="stackindex__list reveal">
+          {stackGroups.map((g, i) => (
+            <li key={g.label} className="stackindex__row">
+              <span className="stackindex__n" aria-hidden="true">
+                {['i', 'ii', 'iii', 'iv', 'v', 'vi'][i]}
+              </span>
+              <span className="stackindex__k">{g.label}</span>
+              <span className="stackindex__dots" aria-hidden="true" />
+              <span className="stackindex__items">
+                {g.items.map((t, j) => (
+                  <span key={t}>
+                    {j > 0 && <Star size={7} />}
+                    {t}
+                  </span>
+                ))}
+              </span>
+            </li>
           ))}
-        </dl>
+        </ol>
       </div>
     </>
   );
